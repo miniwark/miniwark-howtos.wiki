@@ -14,22 +14,21 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP)
 ## Install prerequistes
 
 ###LDAP
-> apt-get install `ldap-utils libltdl7 libodbc1 libperl5.14 libslp1 slapd`
+> apt-get install `slapd ldap-utils libltdl7 libodbc1 libperl5.14 libslp1`
 
 ###Mail
-> apt-get install postfix dovecot-core dovecot-imapd  
-Installed packages : 
+> apt-get install `postfix dovecot-core dovecot-imapd`
 
 ??????????? necessaire ? posfix-ldap
 
 ###Samba
 
 ###Python prerequistes for MMC
-> apt-get install python-ldap
+> apt-get install `python-ldap`
 
 
 ###MMC console prerequistes (mmc-web-base)
-> apt-get install apache2 libapache2-mod-php5 fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 php5-gd php5-xmlrpc ttf-dejavu-core wwwconfig-common
+> apt-get install `apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common`
 
 
 ## Configure or reconfigure
