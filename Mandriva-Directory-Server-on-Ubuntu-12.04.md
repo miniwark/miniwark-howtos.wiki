@@ -24,7 +24,7 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), Print serve
 ###Mail tools
 
 ###Samba
-samba-common samba-common-bin acl libtalloc2 libtdb1 libwbclient0
+> apt-get install samba-common samba-common-bin acl libtalloc2 libtdb1 libwbclient0
 
 ###Python prerequistes for Mandriva management console
 > apt-get install python-ldap python-support python-twisted-web python-configobj python-pylibacl python-smbpasswd
