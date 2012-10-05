@@ -21,6 +21,8 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), Print serve
 
 ??????????? necessaire ? posfix-ldap
 
+###Mail tools
+
 ###Samba
 samba-common samba-common-bin acl libtalloc2 libtdb1 libwbclient0
 
