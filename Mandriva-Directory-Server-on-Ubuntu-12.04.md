@@ -19,6 +19,9 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), Print serve
 ###Mail
 > apt-get install postfix dovecot-core dovecot-imapd
 
+???? or (more packages)
+.... > tasksel install mail-server
+
 ??????????? necessaire ? posfix-ldap
 
 ###Mail tools
