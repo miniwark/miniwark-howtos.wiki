@@ -6,7 +6,7 @@ Mandriva Directory Server on Ubuntu 10.4 (russian) : http://gordeev.pro/2010/07/
 
 ## objective
 Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin
-We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP)
+We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), Print server
 
 
 ??????????????? necessaire ? : NSS LDAP ?
@@ -14,21 +14,21 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP)
 ## Install prerequistes
 
 ###LDAP
-> apt-get install `slapd ldap-utils libltdl7 libodbc1 libperl5.14 libslp1`
+> apt-get install slapd ldap-utils libltdl7 libodbc1 libperl5.14 libslp1
 
 ###Mail
-> apt-get install `postfix dovecot-core dovecot-imapd`
+> apt-get install postfix dovecot-core dovecot-imapd
 
 ??????????? necessaire ? posfix-ldap
 
 ###Samba
+samba-common samba-common-bin acl libtalloc2 libtdb1 libwbclient0
 
-###Python prerequistes for MMC
-> apt-get install `python-ldap`
-
+###Python prerequistes for Mandriva management console
+> apt-get install python-ldap python-support python-twisted-web python-configobj python-pylibacl python-smbpasswd
 
 ###MMC console prerequistes (mmc-web-base)
-> apt-get install `apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common`
+> apt-get install apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common
 
 
 ## Configure or reconfigure
