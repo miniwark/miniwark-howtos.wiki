@@ -5,7 +5,7 @@ Mandriva Directory Server On Debian Etch : http://www.howtoforge.com/mandriva-di
 Mandriva Directory Server on Ubuntu 10.4 (russian) : http://gordeev.pro/2010/07/mds-na-ubuntu-10-4/  
 
 ## objective
-Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin
+Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  
 We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), Print server
 
 
