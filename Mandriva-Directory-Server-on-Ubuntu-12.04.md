@@ -6,7 +6,7 @@ Mandriva Directory Server on Ubuntu 10.4 (russian) : http://gordeev.pro/2010/07/
 
 ## objective
 Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  
-We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), Print server
+We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange, Print server
 
 
 ??????????????? necessaire ? : NSS LDAP ?
@@ -49,7 +49,7 @@ Edit the /etc/apt/sources.list file to add
 
 ## Install MMC components
 > apt-get install mmc-agent python-mmc-base python-mmc-core mmc-web-base mmc-web-mail
-(in our case we do not need DNS, proxy, squid, dhcp and print server)
+(in our case we do not need DNS, proxy, squid, dhcp, openXchange and print servers)
 
 ## Activate the MMC web fontend
 > cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf
