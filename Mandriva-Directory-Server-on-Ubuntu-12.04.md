@@ -54,3 +54,5 @@ Edit the /etc/apt/sources.list file to add
 ## Activate the MMC web fontend
 > cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf
 > /etc/init.d/apache2 restart
+
+and test the web frontend http://myIP/mmc
