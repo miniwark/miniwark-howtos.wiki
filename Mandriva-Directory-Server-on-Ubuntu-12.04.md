@@ -45,3 +45,12 @@ postfix
 Edit the /etc/apt/sources.list file to add
 
 > deb http://mds.mandriva.org/pub/mds/debian squeeze main
+
+
+## Install MMC components
+> apt-get install mmc-agent python-mmc-base python-mmc-core mmc-web-base mmc-web-mail
+(in our case we do not need DNS, proxy, squid, dhcp and print server)
+
+## Activate the MMC web fontend
+> cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf
+> /etc/init.d/apache2 restart
