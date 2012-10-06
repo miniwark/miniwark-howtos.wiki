@@ -55,9 +55,15 @@ Edit the /etc/apt/sources.list file to add
 > cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf
 > /etc/init.d/apache2 restart
 
-and test the web frontend http://myIP/mmc
+and test the web frontend 
 
 Eventualy edit the /etc/apache2/conf.d/mmc.conf to :
 * restric allow IPs
 * move to https
 
+## Test the install
+test the agent:  
+> invoke-rc.d mmc-agent status
+
+test the web frontend:
+http://myIP/mmc
