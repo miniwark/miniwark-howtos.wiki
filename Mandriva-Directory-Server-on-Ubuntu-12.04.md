@@ -56,3 +56,8 @@ Edit the /etc/apt/sources.list file to add
 > /etc/init.d/apache2 restart
 
 and test the web frontend http://myIP/mmc
+
+Eventualy edit the /etc/apache2/conf.d/mmc.conf to :
+* restric allow IPs
+* move to https
+
