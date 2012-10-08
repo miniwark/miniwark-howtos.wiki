@@ -39,8 +39,8 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 
 
 Copy the needed mmc schemas:  
-> cp /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
-> cp /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
+> mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
+> mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
 
 
 ## Add the MMC repository
