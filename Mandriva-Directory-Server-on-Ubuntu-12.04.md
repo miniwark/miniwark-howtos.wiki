@@ -66,3 +66,6 @@ Test the agent:
 
 Test the web frontend:  
 http://myIP/mmc
+
+### In case of errors
+* check the logs in /var/log/mmc/mmc-agent.log
