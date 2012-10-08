@@ -34,8 +34,13 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 > apt-get install apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common
 
 
-## Configure or reconfigure
+## Configure LDAP Postfix Samba
 > dkpg-reconfigure slapd postfix
+
+
+Copy the needed mmc schemas:  
+> cp /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
+> cp /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
 
 
 ## Add the MMC repository
@@ -56,9 +61,16 @@ Eventualy edit the /etc/apache2/conf.d/mmc.conf to :
 * restric allow IPs
 * move to https
 
-We also need to activate xml-rpc for the mmc-agent to communicate with the web frontend  
+## Activate xml-rpc for the agent
+xml-rpc is used by the mmc-agent to communicate with the web frontend  
 Edit the /etc/default/mmc-agent file and set :
 > ENABLE=yes
+
+## Configure the base plugin
+The agent need to know the LDAP credentials.  
+Edit /etc/mmc/plugins/base.ini
+
+> ++++++++++++++++++++++++
 
 ## Test the install
 Test the agent:  
