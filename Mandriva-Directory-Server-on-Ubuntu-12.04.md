@@ -63,7 +63,6 @@ Edit the /etc/default/mmc-agent file and set :
 ## Test the install
 Test the agent:  
 > invoke-rc.d mmc-agent restart
-> invoke-rc.d mmc-agent status
 
 Test the web frontend:  
 http://myIP/mmc
