@@ -56,6 +56,10 @@ Eventualy edit the /etc/apache2/conf.d/mmc.conf to :
 * restric allow IPs
 * move to https
 
+We also need to activate xml-rpc for the mmc-agent to communicate with the web frontend  
+Edit the /etc/default/mmc-agent file and set :
+> ENABLE=yes
+
 ## Test the install
 Test the agent:  
 > invoke-rc.d mmc-agent status
