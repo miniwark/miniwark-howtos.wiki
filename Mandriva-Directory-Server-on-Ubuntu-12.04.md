@@ -4,7 +4,7 @@ Mandriva Management Console : http://mandriva-management-console.readthedocs.org
 Mandriva Directory Server On Debian Etch : http://www.howtoforge.com/mandriva-directory-server-on-debian-etch  
 Mandriva Directory Server on Ubuntu 10.4 (russian) : http://gordeev.pro/2010/07/mds-na-ubuntu-10-4/  
 
-## objective
+## Objective
 Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  
 We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange, Print server
 
@@ -18,9 +18,6 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 
 ###Mail
 > apt-get install postfix dovecot-core dovecot-imapd
-
-???? or (more packages)
-.... > tasksel install mail-server
 
 ??????????? necessaire ? posfix-ldap
 
@@ -55,15 +52,13 @@ Edit the /etc/apt/sources.list file to add
 > cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf
 > /etc/init.d/apache2 restart
 
-and test the web frontend 
-
 Eventualy edit the /etc/apache2/conf.d/mmc.conf to :
 * restric allow IPs
 * move to https
 
 ## Test the install
-test the agent:  
+Test the agent:  
 > invoke-rc.d mmc-agent status
 
-test the web frontend:
+Test the web frontend:
 http://myIP/mmc
