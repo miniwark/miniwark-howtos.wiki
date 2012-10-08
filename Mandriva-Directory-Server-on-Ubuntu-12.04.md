@@ -2,6 +2,7 @@
 Mandriva Directory Server : http://wiki.mandriva.com/fr/Mandriva_Directory_Server  
 Mandriva Management Console : http://mandriva-management-console.readthedocs.org  
 Mandriva Directory Server On Debian Etch : http://www.howtoforge.com/mandriva-directory-server-on-debian-etch  
+Mandriva Directory Server On Debian Squeeze : http://www.isalo.org/wiki.debian-fr/index.php?title=Debian_Squeeze:_LDAP_-_Mandriva_Directory_Server_%28MDS%29
 Mandriva Directory Server on Ubuntu 10.4 (russian) : http://gordeev.pro/2010/07/mds-na-ubuntu-10-4/  
 
 ## Objective
