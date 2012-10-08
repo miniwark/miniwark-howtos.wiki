@@ -34,8 +34,7 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 
 
 ## Configure or reconfigure
-> dkpg-reconfigure slapd
-postfix
+> dkpg-reconfigure slapd postfix
 
 
 ## Add the MMC repository
