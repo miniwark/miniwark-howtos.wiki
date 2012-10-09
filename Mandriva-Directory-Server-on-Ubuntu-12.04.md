@@ -64,6 +64,9 @@ Copy the needed mmc schemas:
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
 
+Encrypt the password for config files
+> slappasswd -s secret  
+{SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
 
 ## Configure the base plugin
