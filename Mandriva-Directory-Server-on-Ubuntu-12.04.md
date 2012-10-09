@@ -73,19 +73,19 @@ Encrypt the password for config files
 {SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
 Create a base ldif to populate the LDAP database  
-`dn: dc=mydomain,dc=com  
-objectClass: top  
-objectClass: dcObject  
-objectClass: organization  
-dc: mydomain  
-o: mydomain  
-  
-dn: cn=admin,dc=mydomain,dc=com  
-objectClass: simpleSecurityObject  
-objectClass: organizationalRole  
-cn: admin  
-description: LDAP Administrator  
-userPassword: gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8`
+    dn: dc=mydomain,dc=com
+    objectClass: top
+    objectClass: dcObject
+    objectClass: organization
+    dc: mydomain
+    o: mydomain
+    
+    dn: cn=admin,dc=mydomain,dc=com
+    objectClass: simpleSecurityObject
+    objectClass: organizationalRole
+    cn: admin
+    description: LDAP Administrator
+    userPassword: gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
 > /etc/init.d/slapd stop  
 > slapadd -l /tmp/ldap-init.ldif  
