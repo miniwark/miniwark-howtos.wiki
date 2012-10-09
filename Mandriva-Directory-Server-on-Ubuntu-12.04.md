@@ -72,7 +72,8 @@ Encrypt the password for config files
 > slappasswd -s secret  
 {SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
-Create a base ldif to populate the LDAP database  
+Create a base ldif to populate the LDAP database
+
     dn: dc=mydomain,dc=com
     objectClass: top
     objectClass: dcObject
