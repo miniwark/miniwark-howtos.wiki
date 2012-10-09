@@ -58,6 +58,7 @@ Edit the /etc/default/mmc-agent file and set :
 
 ## Configure LDAP
 > dkpg-reconfigure slapd
+
 <table>
 <tr><td>Omit configuration</td><td>No</td></tr>
 <tr><td>Domain name</td><td>mydomain.com</td></tr>
