@@ -12,10 +12,6 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 
 ??????????????? necessaire ? : NSS LDAP ?
 
-## Configure the hostname
-During his install dpkg will use your hostname as a base dn for openldap.
-
-
 ## Install prerequistes
 
 ###LDAP
@@ -64,37 +60,12 @@ Edit the /etc/default/mmc-agent file and set :
 > dkpg-reconfigure slapd
 This will set the main LDAP password and the base dn
 
+You can check the result with
+> slapcat
+
 Copy the needed mmc schemas:  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
-
-Get the encrypted password value for config files
-> slappasswd -s secret  
-{SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
-
-Create a base ldif to populate the LDAP database as /tmp/ldap-init.ldif  
-This steep may not be necessary as dpkg install have normaly already created the base dn for you
-
-    dn: dc=mydomain,dc=com
-    objectClass: top
-    objectClass: dcObject
-    objectClass: organization
-    dc: mydomain
-    o: mydomain
-    
-    dn: cn=admin,dc=mydomain,dc=com
-    objectClass: simpleSecurityObject
-    objectClass: organizationalRole
-    cn: admin
-    description: LDAP Administrator
-    userPassword: gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
-
-> /etc/init.d/slapd stop  
-> slapadd -l /tmp/ldap-init.ldif  
-> /etc/init.d/slapd start  
-
-You can check the result with:
-> slapcat
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
@@ -104,6 +75,9 @@ Edit /etc/mmc/plugins/base.ini
    password = secret
 
 (unfortunately the password is in plain text here)
+
+## Create the user backup directory
+> mkdir /home/archives
 
 ## Test the install
 Test the agent:  
