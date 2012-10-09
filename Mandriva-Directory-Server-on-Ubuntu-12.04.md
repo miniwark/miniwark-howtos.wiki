@@ -105,7 +105,8 @@ Edit /etc/mmc/plugins/base.ini
 
 ## Test the install
 Test the agent:  
-> invoke-rc.d mmc-agent restart
+> /etc/init.d/mmc-agent stop
+> /etc/init.d/mmc-agent start
 
 Test the web frontend:  
 http://myIP/mmc
