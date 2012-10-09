@@ -101,7 +101,12 @@ Edit /etc/postfix/main.cf
 
 create a /etc/postfix/ldap-aliases.cf file
 
-    
+    server_host = 127.0.0.1
+    search_base = ou=mailAliases,dc=mydomain,dc=com
+    query_filter = (&(objectClass=mailAlias)(mailalias=%s)(mailenable=OK))
+    result_attribute = mail
+    special_result_attribute = mailaliasmember
+    version = 3
 
 ## Configure the mmc mail plugin
 Edit /etc/mmc/plugins/mail.ini accordingly to the dovecot deliver configuration
