@@ -39,7 +39,7 @@ Edit the /etc/apt/sources.list file to add
 > deb http://mds.mandriva.org/pub/mds/debian squeeze main
 
 ## Install MMC components
-> apt-get install mmc-agent python-mmc-base python-mmc-core python-mmc-mail mmc-web-base mmc-web-mail
+> apt-get install mmc-agent python-mmc-base python-mmc-core python-mmc-mail mmc-web-base mmc-web-mail  
 (in our case we do not need DNS, proxy, squid, dhcp, openXchange and print servers)
 
 ## Activate the MMC web fontend
