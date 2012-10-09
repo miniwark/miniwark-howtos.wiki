@@ -68,6 +68,14 @@ Encrypt the password for config files
 > slappasswd -s secret  
 {SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
+Create a base ldif to populate the LDAP database  
+''
+
+> /etc/init.d/slapd stop  
+> slapadd -l /tmp/ldap-init.ldif
+> /etc/init.d/ldap start  
+
+
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
