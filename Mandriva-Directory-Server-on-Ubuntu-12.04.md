@@ -13,7 +13,7 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 ??????????????? necessaire ? : NSS LDAP ?
 
 ## Configure the hostname
-During his install openldap will use your hostname as a base dn
+During his install dpkg will use your hostname as a base dn for openldap.
 
 
 ## Install prerequistes
@@ -62,7 +62,7 @@ Edit the /etc/default/mmc-agent file and set :
 
 ## Configure LDAP
 > dkpg-reconfigure slapd
-This will set the main LDAP password
+This will set the main LDAP password and the base dn
 
 Copy the needed mmc schemas:  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
@@ -72,8 +72,8 @@ Get the encrypted password value for config files
 > slappasswd -s secret  
 {SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
-Create a base ldif to populate the LDAP database as /tmp/ldap-init.ldif
-This steep may not be necessary as Ubuntu install a base dn during sldap install
+Create a base ldif to populate the LDAP database as /tmp/ldap-init.ldif  
+This steep may not be necessary as dpkg install have normaly already created the base dn for you
 
     dn: dc=mydomain,dc=com
     objectClass: top
