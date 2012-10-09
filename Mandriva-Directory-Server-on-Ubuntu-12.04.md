@@ -13,9 +13,7 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 ??????????????? necessaire ? : NSS LDAP ?
 
 ## Configure the hostname
-During his install openldap will use the hostname from /etc/hosts as a base dn  
-If you need another base dn than the configured one you need to temporary edit it'
-'127.0.1.1       hostname.mydomain.com	hostname'
+During his install openldap will use your hostname as a base dn
 
 
 ## Install prerequistes
@@ -75,20 +73,34 @@ Encrypt the password for config files
 {SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
 Create a base ldif to populate the LDAP database  
-''
+'dn: dc=mydomain,dc=com  
+objectClass: top  
+objectClass: dcObject  
+objectClass: organization  
+dc: mydomain  
+o: mydomain  
+  
+dn: cn=admin,dc=mydomain,dc=com  
+objectClass: simpleSecurityObject  
+objectClass: organizationalRole  
+cn: admin  
+description: LDAP Administrator  
+userPassword: gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8  
+'
 
 > /etc/init.d/slapd stop  
 > slapadd -l /tmp/ldap-init.ldif  
 > /etc/init.d/slapd start  
 
-You can check with
+You can check with:
 > slapcat
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
 Edit /etc/mmc/plugins/base.ini
 
-> ++++++++++++++++++++++++
+'baseDN = dc=lazaret, dc=unice, dc=fr  
+'
 
 ## Test the install
 Test the agent:  
