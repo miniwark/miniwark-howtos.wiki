@@ -101,7 +101,9 @@ The agent need to know the LDAP credentials.
 Edit /etc/mmc/plugins/base.ini
 
    baseDN = dc=mydomain, dc=com  
-   password = {SSHA}FchrZdViZNBz7p3UEypN3Hz0p2WCZ2rK
+   password = secret
+
+(unfortunately the password is in plain text here)
 
 ## Test the install
 Test the agent:  
