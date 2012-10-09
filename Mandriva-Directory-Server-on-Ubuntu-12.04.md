@@ -68,11 +68,12 @@ Copy the needed mmc schemas:
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
 
-Encrypt the password for config files
+Get the encrypted password value for config files
 > slappasswd -s secret  
 {SSHA}gqNR92aL44vUg8aoQ9wcZYzvUxMqU6/8
 
-Create a base ldif to populate the LDAP database
+Create a base ldif to populate the LDAP database as /tmp/ldap-init.ldif
+This steep may not be necessary as Ubuntu install a base dn during sldap install
 
     dn: dc=mydomain,dc=com
     objectClass: top
@@ -92,15 +93,15 @@ Create a base ldif to populate the LDAP database
 > slapadd -l /tmp/ldap-init.ldif  
 > /etc/init.d/slapd start  
 
-You can check with:
+You can check the result with:
 > slapcat
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
 Edit /etc/mmc/plugins/base.ini
 
-'baseDN = dc=lazaret, dc=unice, dc=fr  
-'
+   baseDN = dc=mydomain, dc=com  
+   
 
 ## Test the install
 Test the agent:  
