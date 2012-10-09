@@ -39,7 +39,7 @@ Edit the /etc/apt/sources.list file to add
 > deb http://mds.mandriva.org/pub/mds/debian squeeze main
 
 ## Install MMC components
-> apt-get install mmc-agent python-mmc-base python-mmc-core mmc-web-base mmc-web-mail
+> apt-get install mmc-agent python-mmc-base python-mmc-core python-mmc-mail mmc-web-base mmc-web-mail
 (in our case we do not need DNS, proxy, squid, dhcp, openXchange and print servers)
 
 ## Activate the MMC web fontend
@@ -55,7 +55,6 @@ xml-rpc is used by the mmc-agent to communicate with the web frontend
 Edit the /etc/default/mmc-agent file and set :
 > ENABLE=yes
 
-
 ## Configure LDAP
 > dkpg-reconfigure slapd
 This will set the main LDAP password and the base dn
@@ -67,12 +66,17 @@ Copy the needed mmc schemas:
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
 
+## Generate the base64 password
+This is not realy secure, is just a bit of obfuscation
+> python -c 'print "secret".encode("base64")'  
+> c2VjcmV0
+
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
 Edit /etc/mmc/plugins/base.ini
 
    baseDN = dc=mydomain, dc=com  
-   password = secret
+   password = {base64}c2VjcmV0
 
 (unfortunately the password is in plain text here)
 
