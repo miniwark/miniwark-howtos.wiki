@@ -72,10 +72,11 @@ Create a base ldif to populate the LDAP database
 ''
 
 > /etc/init.d/slapd stop  
-> slapadd -l /tmp/ldap-init.ldif
-> /etc/init.d/ldap start  
+> slapadd -l /tmp/ldap-init.ldif  
+> /etc/init.d/slapd start  
 
-
+You can check with
+> slapcat
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
