@@ -68,17 +68,15 @@ Copy the needed mmc schemas:
 
 ## Generate the base64 password
 This is not realy secure, is just a bit of obfuscation
-> python -c 'print "secret".encode("base64")'  
+> python -c 'print("secret").encode("base64")'  
 > c2VjcmV0
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
 Edit /etc/mmc/plugins/base.ini
 
-   baseDN = dc=mydomain, dc=com  
-   password = {base64}c2VjcmV0
-
-(unfortunately the password is in plain text here)
+    baseDN = dc=mydomain, dc=com  
+    password = {base64}c2VjcmV0
 
 ## Create the user backup directory
 > mkdir /home/archives
@@ -89,7 +87,19 @@ Test the agent:
 > /etc/init.d/mmc-agent start
 
 Test the web frontend:  
-http://myIP/mmc
+http://myhostname.mydomain.com/mmc  
+with `root` for user anec the admin LDAP password 
 
 ### In case of errors
 * check the logs in /var/log/mmc/mmc-agent.log
+
+
+
+## Configure the mmc mail plugin
+Edit /etc/mmc/plugins/mail.ini accordingly to the dovecot deliver configuration
+
+    [userdefault]
+    # For Postfix delivery
+    #mailbox = %homeDirectory%/Maildir/
+    # For Dovecot delivery
+    mailbox = maildir:%homeDirectory%/.Maildir/
