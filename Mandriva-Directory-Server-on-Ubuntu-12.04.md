@@ -58,6 +58,7 @@ Edit the /etc/default/mmc-agent file and set :
 
 ## Configure LDAP
 > dkpg-reconfigure slapd
+
 This will set the main LDAP password and the base dn
 
 You can check the result with
