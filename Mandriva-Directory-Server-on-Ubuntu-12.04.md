@@ -68,8 +68,15 @@ Copy the needed mmc schemas:
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
 
-## Activate NNS-ldap
+## Configure NNS-LDAP
+> dkpg-reconfigure ldap-auth-config
 
+                               ldapi:///127.0.0.1/
+                               dc=mydomain,dc=com
+    LDAP Version               3
+    local root Database admin  yes
+    LDAP database require login No
+    LDAP account for root       cn=admin,dc=mydomain,dc=com
 
 
 
