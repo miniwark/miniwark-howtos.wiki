@@ -58,8 +58,15 @@ Edit the /etc/default/mmc-agent file and set :
 
 ## Configure LDAP
 > dkpg-reconfigure slapd
-
-This will set the main LDAP password and the base dn
+<table>
+<tr><td>Omit configuration</td><td>No</td></tr>
+<tr><td>Domain name</td><td>mydomain.com</td></tr>
+<tr><td>Organisation</td><td>mydomain</td></tr>
+<tr><td>Database module</td><td>HDB</td></tr>
+<tr><td>Delete database on purge</td><td>No</td></tr>
+<tr><td>Save previoos database</td><td>Yes</td></tr>
+<tr><td>LDAPv2 protocol</td><td>No</td></tr>
+</table>
 
 You can check the result with
 > slapcat
