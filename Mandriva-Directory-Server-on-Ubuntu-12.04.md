@@ -94,6 +94,14 @@ with `root` for user anec the admin LDAP password
 * check the logs in /var/log/mmc/mmc-agent.log
 
 
+## Add the LDAP mail aliases to postfix
+Edit /etc/postfix/main.cf
+
+    alias_maps = hash:/etc/aliases, ldap:/etc/postfix/ldap-aliases.cf
+
+create a /etc/postfix/ldap-aliases.cf file
+
+    
 
 ## Configure the mmc mail plugin
 Edit /etc/mmc/plugins/mail.ini accordingly to the dovecot deliver configuration
