@@ -71,15 +71,16 @@ Copy the needed mmc schemas:
 ## Configure NNS-LDAP
 > dkpg-reconfigure ldap-auth-config
 
-                               ldapi:///127.0.0.1/
-                               dc=mydomain,dc=com
-    LDAP Version               3
-    local root Database admin  yes
-    LDAP database require login No
-    LDAP account for root       cn=admin,dc=mydomain,dc=com
-
-
-
+<table>
+<tr><td>debconf manage LDAP configuration</td><td>Yes</td></tr>
+<tr><td>LDAP server Uniform Resource Identifier</td><td>ldapi:///127.0.0.1/</td></tr>
+<tr><td>Distinguished name of the search base</td><td>dc=mydomain,dc=com</td></tr>
+<tr><td>LDAP Version<td>3</td></tr>
+<tr><td>local root Database admin</td><td>Yes</td></tr>
+<tr><td>LDAP database require login</td><td>No</td></tr>
+<tr><td>LDAP account for root</td><td>cn=admin,dc=mydomain,dc=com</td></tr>
+<tr><td>Local crypt to use when changing passwords</td><td>md5</td></tr>
+</table>
 
 ## Generate the base64 password
 This is not realy secure, is just a bit of obfuscation
