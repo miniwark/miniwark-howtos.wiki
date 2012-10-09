@@ -33,21 +33,10 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 ###MMC console prerequistes (mmc-web-base)
 > apt-get install apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common
 
-
-## Configure LDAP Postfix Samba
-> dkpg-reconfigure slapd postfix
-
-
-Copy the needed mmc schemas:  
-> mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
-> mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
-
-
 ## Add the MMC repository
 Edit the /etc/apt/sources.list file to add
 
 > deb http://mds.mandriva.org/pub/mds/debian squeeze main
-
 
 ## Install MMC components
 > apt-get install mmc-agent python-mmc-base python-mmc-core mmc-web-base mmc-web-mail
@@ -65,6 +54,17 @@ Eventualy edit the /etc/apache2/conf.d/mmc.conf to :
 xml-rpc is used by the mmc-agent to communicate with the web frontend  
 Edit the /etc/default/mmc-agent file and set :
 > ENABLE=yes
+
+
+## Configure LDAP
+> dkpg-reconfigure slapd
+This will set the main LDAP password
+
+Copy the needed mmc schemas:  
+> mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
+> mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
+
+
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
