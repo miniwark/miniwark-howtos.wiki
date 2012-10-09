@@ -9,13 +9,13 @@ Mandriva Directory Server on Ubuntu 10.4 (russian) : http://gordeev.pro/2010/07/
 Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  
 We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange, Print server
 
-
-??????????????? necessaire ? : NSS LDAP ?
-
 ## Install prerequistes
 
 ###LDAP
 > apt-get install slapd ldap-utils libltdl7 libodbc1 libperl5.14 libslp1
+
+####NSS-LDAP
+> apt-get install  libnss-ldap auth-client-config ldap-auth-client ldap-auth-config libpam-ldap
 
 ###Mail
 > apt-get install postfix dovecot-core dovecot-imapd
@@ -67,6 +67,12 @@ You can check the result with
 Copy the needed mmc schemas:  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
+
+## Activate NNS-ldap
+
+
+
+
 
 ## Generate the base64 password
 This is not realy secure, is just a bit of obfuscation
