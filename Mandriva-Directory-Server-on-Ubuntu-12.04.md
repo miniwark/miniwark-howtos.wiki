@@ -12,6 +12,12 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 
 ??????????????? necessaire ? : NSS LDAP ?
 
+## Configure the hostname
+During his install openldap will use the hostname from /etc/hosts as a base dn  
+If you need another base dn than the configured one you need to temporary edit it'
+'127.0.1.1       hostname.mydomain.com	hostname'
+
+
 ## Install prerequistes
 
 ###LDAP
