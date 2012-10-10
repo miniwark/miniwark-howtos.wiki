@@ -131,10 +131,9 @@ Edit `/etc/postfix/main.cf`
 Create a `/etc/postfix/ldap-aliases.cf` file
 
     server_host = 127.0.0.1
-    search_base = ou=mailAliases,dc=mydomain,dc=com
-    query_filter = (&(objectClass=mailAlias)(mailalias=%s)(mailenable=OK))
-    result_attribute = mail
-    special_result_attribute = mailaliasmember
+    search_base = ou=People,dc=lazaret,dc=unice,dc=fr
+    query_filter = (&(objectClass=mailAcount)(mailalias=%s)(mailenable=OK))
+    result_attribute = maildrop
     version = 3
 
 You can check your postfix configuration with
