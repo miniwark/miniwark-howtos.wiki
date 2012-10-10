@@ -34,7 +34,7 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 > apt-get install apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common
 
 ## Add the MMC repository
-Edit the /etc/apt/sources.list file to add
+Edit the `/etc/apt/sources.list` file to add
 
 > deb http://mds.mandriva.org/pub/mds/debian squeeze main
 
@@ -43,17 +43,17 @@ Edit the /etc/apt/sources.list file to add
 
 (in our case we do not need DNS, proxy, squid, dhcp, openXchange and print servers)
 
-## Activate the MMC web fontend
+## Activate the MMC web frontend
 > cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf  
 > /etc/init.d/apache2 restart
 
-Eventualy edit the /etc/apache2/conf.d/mmc.conf to :
+Eventualy edit the `/etc/apache2/conf.d/mmc.conf` file to :
 * restric allow IPs
 * move to https
 
 ## Activate xml-rpc for the agent
 xml-rpc is used by the mmc-agent to communicate with the web frontend  
-Edit the /etc/default/mmc-agent file and set :
+Edit the `/etc/default/mmc-agent` file and set :
 > ENABLE=yes
 
 ## Configure LDAP
@@ -97,7 +97,7 @@ This is not realy secure, is just a bit of obfuscation
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
-Edit /etc/mmc/plugins/base.ini
+Edit `/etc/mmc/plugins/base.ini`
 
     baseDN = dc=mydomain, dc=com  
     password = {base64}c2VjcmV0
@@ -112,18 +112,18 @@ Test the agent:
 
 Test the web frontend:  
 http://myhostname.mydomain.com/mmc  
-with `root` for user anec the admin LDAP password 
+with "root" for user and the admin LDAP password 
 
 ### In case of errors
-* check the logs in /var/log/mmc/mmc-agent.log
+* check the logs in `/var/log/mmc/mmc-agent.log`
 
 
 ## Add the LDAP mail aliases to postfix
-Edit /etc/postfix/main.cf
+Edit `/etc/postfix/main.cf`
 
     alias_maps = hash:/etc/aliases, ldap:/etc/postfix/ldap-aliases.cf
 
-create a /etc/postfix/ldap-aliases.cf file
+Create a `/etc/postfix/ldap-aliases.cf` file
 
     server_host = 127.0.0.1
     search_base = ou=mailAliases,dc=mydomain,dc=com
@@ -133,7 +133,7 @@ create a /etc/postfix/ldap-aliases.cf file
     version = 3
 
 ## Configure the mmc mail plugin
-Edit /etc/mmc/plugins/mail.ini accordingly to the dovecot deliver configuration
+Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuration
 
     [userdefault]
     # For Postfix delivery
