@@ -139,6 +139,25 @@ Create a `/etc/postfix/ldap-aliases.cf` file
 You can check your postfix configuration with
 > postfix check
 
+Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
+
+## Dovecot support
+Dovecot is used for
+* delivery with dovecot-lta
+* Imap server
+
+slas auth ???
+
+For the dovecot delivery edit postfix `/etc/postfix/main.cf`
+and replace procmail delivery by :
+
+    mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT"
+
+Edit `/etc/dovecot/conf.d/10-mail.conf`
+
+    mail_location = maildir:~/.Maildir
+
+
 
 ## Configure the mmc mail plugin
 Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuration
