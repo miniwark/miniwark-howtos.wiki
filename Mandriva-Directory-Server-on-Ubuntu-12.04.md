@@ -18,9 +18,9 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 > apt-get install  libnss-ldap auth-client-config ldap-auth-client ldap-auth-config libpam-ldap
 
 ###Mail
-> apt-get install postfix dovecot-core dovecot-imapd
+> apt-get install postfix posfix-ldap dovecot-core dovecot-imapd
 
-??????????? necessaire ? posfix-ldap dovecot-ldap dovecot-deliver
+??????????? necessaire ? dovecot-ldap dovecot-deliver
 
 ###Mail tools
 
