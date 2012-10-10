@@ -90,6 +90,12 @@ Copy the needed mmc schemas:
 <tr><td>Local crypt to use when changing passwords</td><td>md5</td></tr>
 </table>
 
+Edit `/etc/nsswitch.conf` :
+
+    passwd:     files ldap
+    shadow:     files ldap
+    group:      files ldap
+
 ## Generate the base64 password
 This is not realy secure, is just a bit of obfuscation
 > python -c 'print("secret").encode("base64")'  
@@ -116,7 +122,6 @@ with "root" for user and the admin LDAP password
 
 ### In case of errors
 * check the logs in `/var/log/mmc/mmc-agent.log`
-
 
 ## Add the LDAP mail aliases to postfix
 Edit `/etc/postfix/main.cf`
