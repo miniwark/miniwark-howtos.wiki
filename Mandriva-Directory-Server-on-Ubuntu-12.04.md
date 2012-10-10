@@ -132,6 +132,10 @@ Create a `/etc/postfix/ldap-aliases.cf` file
     special_result_attribute = mailaliasmember
     version = 3
 
+You can check your postfix configuration with
+> postfix check
+
+
 ## Configure the mmc mail plugin
 Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuration
 
