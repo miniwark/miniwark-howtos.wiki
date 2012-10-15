@@ -199,24 +199,24 @@ I have also added `cn`, `ou` and `dc`
 
 1) We now edit `index.ldf` file to add them:
 
-   dn: cn=config
-   changetype: modify
-   add: olcDbIndex
-   olcDbIndex: uid pres,eq
-   -
-   add: olcDbIndex
-   olcDbIndex: memberUid pres,eq
-   -
-   add: olcDbIndex
-   olcDbIndex: uniqueMember pres,eq   
-   -
-   add: olcDbIndex
-   olcDbIndex: cn pres,eq
-   -
-   add: olcDbIndex
-   olcDbIndex: ou eq
-   -
-   add: olcDbIndex
-   olcDbIndex: dc eq
+    dn: cn=config
+    changetype: modify
+    add: olcDbIndex
+    olcDbIndex: uid pres,eq
+    -
+    add: olcDbIndex
+    olcDbIndex: memberUid pres,eq
+    -
+    add: olcDbIndex
+    olcDbIndex: uniqueMember pres,eq   
+    -
+    add: olcDbIndex
+    olcDbIndex: cn pres,eq
+    -
+    add: olcDbIndex
+    olcDbIndex: ou eq
+    -
+    add: olcDbIndex
+    olcDbIndex: dc eq
 
 `eq` is used by equality queries ans `pres` by presence queries.
