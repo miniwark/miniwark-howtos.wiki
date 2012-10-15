@@ -202,6 +202,7 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         preferred master = Yes
         domain master = Yes
         wins support = Yes
+        ldap ssl = off
         ldap admin dn = cn=admin,dc=myserver,dc=com
         ldap group suffix = ou=Groups
         ldap machine suffix = ou=Computers
