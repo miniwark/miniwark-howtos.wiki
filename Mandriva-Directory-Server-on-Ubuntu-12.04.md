@@ -183,7 +183,7 @@ Here is an example:
 The important part are LDAP settings, the `workgroup` and the `add machine` script. For the rest take the time to check the SAMBA manual.
 
      [global]
-        workgroup = MYWORKGROUP
+        workgroup = MYDOMAIN
         netbios name = MYSERVER
         server string = Mandriva Directory Server - SAMBA %v
         passdb backend = ldapsam:ldap://127.0.0.1/
@@ -203,11 +203,11 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         domain master = Yes
         wins support = Yes
         ldap ssl = off
-        ldap admin dn = cn=admin,dc=myserver,dc=com
+        ldap admin dn = cn=admin,dc=mydomain,dc=com
         ldap group suffix = ou=Groups
         ldap machine suffix = ou=Computers
         ldap passwd sync = yes
-        ldap suffix = dc=myserver,dc=com
+        ldap suffix = dc=mydomain,dc=com
         ldap user suffix = ou=Users
         add share command = /usr/lib/mmc/add_change_share_script
         delete share command = /usr/lib/mmc/delete_share_script
@@ -244,10 +244,18 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
 > service smbd restart
 > service nmbd restart
 
-## tell the LDAP admin password to samba
-
+tell the LDAP admin password to samba
 > smbpasswd -w secret  
-> Setting stored password for "cn=admin,dc=myserver,dc=com" in secrets.tdb
+> Setting stored password for "cn=admin,dc=mydomain,dc=com" in secrets.tdb
+
+Add the Samba SID in the ldap database
+> net getlocalsid MYDOMAIN
+> SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
+
+To check the SID
+> slapcat | grep sambaDomainName  
+> dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com
+sambaDomainName: MYDOMAIN
 
 ## Install the MMC samba plugin
 
