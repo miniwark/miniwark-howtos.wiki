@@ -173,7 +173,7 @@ Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuratio
 # Configure samba
 
 > libavahi-client3 libavahi-common-data libavahi-common3 libcups2 libfile-copy-recursive-perl tdb-tools update-inetd
-
+apt-get install samba samba-common system-config-samba winbind
 
 
 Edit `/etc/samba/smb.conf' according to your needs. 
@@ -207,7 +207,7 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         ldap group suffix = ou=Groups
         ldap machine suffix = ou=Computers
         ldap passwd sync = yes
-        ldap suffix = dc=lazaret,dc=unice,dc=fr
+        ldap suffix = dc=myserver,dc=com
         ldap user suffix = ou=Users
         add share command = /usr/lib/mmc/add_change_share_script
         delete share command = /usr/lib/mmc/delete_share_script
@@ -244,6 +244,10 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
 > service smbd restart
 > service nmbd restart
 
+## tell the LDAP admin password to samba
+
+> smbpasswd -w secret  
+> Setting stored password for "cn=admin,dc=myserver,dc=com" in secrets.tdb
 
 ## Install the MMC samba plugin
 
