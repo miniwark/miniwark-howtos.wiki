@@ -194,13 +194,29 @@ This will probably give you something lile:
     SASL SSF: 0
     olcDbIndex: objectClass eq
 
-In my case the missing index member where : `uid`, `memberUid` and `uniqueMember`
+In my case the missing index member where : `uid`, `memberUid` and `uniqueMember`  
+I have also added `cn`, `ou` and `dc`
 
 1) We now edit `index.ldf` file to add them:
 
    dn: cn=config
    changetype: modify
    add: olcDbIndex
-   olcDbIndex: uid pres,eq,sub
+   olcDbIndex: uid pres,eq
+   -
+   add: olcDbIndex
+   olcDbIndex: memberUid pres,eq
+   -
+   add: olcDbIndex
+   olcDbIndex: uniqueMember pres,eq   
+   -
+   add: olcDbIndex
+   olcDbIndex: cn pres,eq
+   -
+   add: olcDbIndex
+   olcDbIndex: ou eq
+   -
+   add: olcDbIndex
+   olcDbIndex: dc eq
 
-
+`eq` is used by equality queries ans `pres` by presence queries.
