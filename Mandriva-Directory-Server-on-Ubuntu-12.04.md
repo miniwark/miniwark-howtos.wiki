@@ -20,8 +20,6 @@ We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange
 ###Mail
 > apt-get install postfix posfix-ldap dovecot-core dovecot-imapd
 
-??????????? necessaire ? dovecot-ldap dovecot-deliver
-
 ###Mail tools
 
 ###Samba
