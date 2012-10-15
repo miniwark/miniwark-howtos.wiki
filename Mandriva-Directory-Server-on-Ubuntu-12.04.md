@@ -172,11 +172,23 @@ Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuratio
 
 # Configure samba
 
-Edit `/etc/samba/smb.conf':
+Edit `/etc/samba/smb.conf' according to your needs. 
+You can use the example provided by MMC for [here](https://raw.github.com/mandriva-management-console/mmc/master/mds/agent/contrib/samba/smb.conf)
 
-    [global]
-      workgroup = MYWORKGROUP
+    workgroup = MYWORKGROUP
+    
+    
 
+
+
+## Install the MMC samba plugin
+
+> apt-get install python-mmc-samba mmc-web-samba
+
+Add the samba schema to LDAP schemas
+
+> gunzip /usr/share/doc/python-mmc-base/contrib/ldap/samba.schema.gz
+> mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/samba.schema /etc/ldap/schema/
 
 
 
