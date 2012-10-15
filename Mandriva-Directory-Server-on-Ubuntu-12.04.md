@@ -173,7 +173,7 @@ Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuratio
 # Configure samba
 
 > libavahi-client3 libavahi-common-data libavahi-common3 libcups2 libfile-copy-recursive-perl tdb-tools update-inetd
-apt-get install samba samba-common system-config-samba winbind
+apt-get install samba samba-common system-config-samba
 
 
 Edit `/etc/samba/smb.conf' according to your needs. 
@@ -308,3 +308,6 @@ I have also added `cn`, `ou` and `dc`
     olcDbIndex: dc eq
 
 `eq` is used by equality queries ans `pres` by presence queries.
+
+## backup the LDAP database
+> slapcat -v -l /home/backup/ldap.diff
