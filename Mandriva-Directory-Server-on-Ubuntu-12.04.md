@@ -239,7 +239,7 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
 (paths for your shares must be created)
 
 ## start or restart samba
-> service smbd restart
+> service smbd restart  
 > service nmbd restart
 
 tell the LDAP admin password to samba
