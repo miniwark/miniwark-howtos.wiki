@@ -176,7 +176,7 @@ Edit `/etc/samba/smb.conf' according to your needs.
 You can use the example provided by MMC for [here](https://raw.github.com/mandriva-management-console/mmc/master/mds/agent/contrib/samba/smb.conf)
 
 Here is an example:  
-The important part are LDAP settings, the workgroup and the add machine script.
+The important part are LDAP settings, the `workgroup` and the `add machine` script. For the rest take the time to check the SAMBA manual.
 
      [global]
         workgroup = MYWORKGROUP
