@@ -170,3 +170,37 @@ Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuratio
     #mailbox = %homeDirectory%/Maildir/
     # For Dovecot delivery
     mailbox = maildir:%homeDirectory%/.Maildir/
+
+
+# Various tricks
+
+## get rid of the slapd `bdb_equality_candidates` warnings in the logs
+
+If you read your logs you may have messages like :
+
+    Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (uid) not indexed
+    Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (memberUid) not indexed
+    Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (uniqueMember) not indexed
+
+It's mean than there are missing indexes in the LDAP database
+
+You can check the actual index with:
+> ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" | grep ^olcDbIndex
+
+This will probably give you something lile:
+
+    SASL/EXTERNAL authentication started
+    SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
+    SASL SSF: 0
+    olcDbIndex: objectClass eq
+
+In my case the missing index member where : `uid`, `memberUid` and `uniqueMember`
+
+1) We now edit `index.ldf` file to add them:
+
+   dn: cn=config
+   changetype: modify
+   add: olcDbIndex
+   olcDbIndex: uid pres,eq,sub
+
+
