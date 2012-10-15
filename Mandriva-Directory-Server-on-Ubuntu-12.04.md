@@ -172,9 +172,7 @@ Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuratio
 
 # Configure samba
 
-> libavahi-client3 libavahi-common-data libavahi-common3 libcups2 libfile-copy-recursive-perl tdb-tools update-inetd
-apt-get install samba samba-common system-config-samba
-
+> apt-get install samba samba-common acl smbldap-tools
 
 Edit `/etc/samba/smb.conf' according to your needs. 
 You can use the example provided by MMC for [here](https://raw.github.com/mandriva-management-console/mmc/master/mds/agent/contrib/samba/smb.conf)
