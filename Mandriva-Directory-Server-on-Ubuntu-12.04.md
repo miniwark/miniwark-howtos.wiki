@@ -238,7 +238,11 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         valid users = administrator
         browseable = No 
     
+(paths for your shares must be created)
 
+## start or restart samba
+> service smbd restart
+> service nmbd restart
 
 
 ## Install the MMC samba plugin
