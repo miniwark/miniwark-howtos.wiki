@@ -157,7 +157,10 @@ Edit `/etc/dovecot/conf.d/10-mail.conf`
 
     mail_location = maildir:~/.Maildir
 
+Edit `/etc/dovecot/conf.d/15-lda.conf`
 
+    lda_mailbox_autocreate = yes
+    lda_mailbox_autosubscribe = yes
 
 ## Configure the mmc mail plugin
 Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuration
