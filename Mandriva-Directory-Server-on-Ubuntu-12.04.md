@@ -129,7 +129,7 @@ Edit `/etc/postfix/main.cf`
 Create a `/etc/postfix/ldap-aliases.cf` file
 
     server_host = 127.0.0.1
-    search_base = ou=People,dc=lazaret,dc=unice,dc=fr
+    search_base = ou=People,dc=mydomain,dc=com
     query_filter = (&(objectClass=mailAcount)(mailalias=%s)(mailenable=OK))
     result_attribute = maildrop
     version = 3
@@ -175,8 +175,63 @@ Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuratio
 Edit `/etc/samba/smb.conf' according to your needs. 
 You can use the example provided by MMC for [here](https://raw.github.com/mandriva-management-console/mmc/master/mds/agent/contrib/samba/smb.conf)
 
-    workgroup = MYWORKGROUP
+Here is an example:  
+The important part are LDAP settings, the workgroup and the add machine script.
+
+     [global]
+        workgroup = MYWORKGROUP
+        netbios name = MYSERVER
+        server string = Mandriva Directory Server - SAMBA %v
+        passdb backend = ldapsam:ldap://127.0.0.1/
+        syslog = 0
+        log file = /var/log/samba/log.%m
+        max log size = 1000
+        time server = Yes
+        addprinter command = /usr/lib/mmc/add_printer_script
+        deleteprinter command = /usr/lib/mmc/delete_printer_script
+        add machine script = /usr/lib/mmc/add_machine_script '%u'
+        logon script = logon.bat
+        logon path = 
+        logon home = 
+        domain logons = Yes
+        os level = 65
+        preferred master = Yes
+        domain master = Yes
+        wins support = Yes
+        ldap admin dn = cn=admin,dc=myserver,dc=com
+        ldap group suffix = ou=Groups
+        ldap machine suffix = ou=Computers
+        ldap passwd sync = yes
+        ldap suffix = dc=lazaret,dc=unice,dc=fr
+        ldap user suffix = ou=Users
+        add share command = /usr/lib/mmc/add_change_share_script
+        delete share command = /usr/lib/mmc/delete_share_script
+        idmap config * : backend = tdb
+        invalid users = root
+        admin users = administrator
+        hosts allow = 127.0.0.1, 192.168.1.
+        hosts deny = ALL
+        map acl inherit = Yes
+        veto files = /.*/
+        hide files = /IPC$/Thumbs.db/
     
+    [netlogon]
+        comment = Network Logon Service
+        path = /etc/samba/scripts
+        guest ok = Yes
+        browseable = No
+    [home]
+        path = %H
+        read only = No
+        create mask = 0755
+    [share]
+        path = /srv/samba/share
+        read only = No
+        create mask = 0755
+    [archives]
+        path = /srv/samba/archives
+        valid users = administrator
+        browseable = No 
     
 
 
