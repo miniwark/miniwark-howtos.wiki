@@ -170,6 +170,16 @@ Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuratio
     mailbox = maildir:%homeDirectory%/.Maildir/
 
 
+# Configure samba
+
+Edit `/etc/samba/smb.conf':
+
+    [global]
+      workgroup = MYWORKGROUP
+
+
+
+
 # Various tricks
 
 ## get rid of the slapd `bdb_equality_candidates` warnings in the logs
