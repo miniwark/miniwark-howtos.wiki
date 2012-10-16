@@ -316,4 +316,4 @@ I have also added `cn`, `ou` and `dc`
 `eq` is used by equality queries ans `pres` by presence queries.
 
 ## backup the LDAP database
-> slapcat -v -l /home/backup/ldap.diff
+> slapcat -v -l /home/backup/ldap.ldif
