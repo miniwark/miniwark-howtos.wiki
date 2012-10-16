@@ -107,7 +107,7 @@ Edit `/etc/mmc/plugins/base.ini`
     password = {base64}c2VjcmV0
 
 ## Create the user backup directory
-> mkdir /home/archives
+> mkdir /srv/samba/archives
 
 ## Test the install
 Test the agent:  
