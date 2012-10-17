@@ -261,6 +261,47 @@ To check the SID
 > dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com
 sambaDomainName: MYDOMAIN
 
+Edit the smbldap-tool config files  
+Edit `/etc/smbldap-tools/smbldap_bind.conf`
+
+    slaveDN="cn=admin,dc=mydomain,dc=comm"
+    slavePw="secret"
+    masterDN="cn=admin,dc=mydomain,dc=com"
+    masterPw="secret"
+
+Edit `/etc/smbldap-tools/smbldap.conf`
+
+    SID="S-1-5-12-123456789-123456789-1234567890"
+    sambaDomain="MYDOMAIN"
+    ldapTLS="0"
+    suffix="dc=mydomain,dc=com"
+    sambaUnixIdPooldn="sambaDomainName=${sambaDomain},${suffix}"
+
+    usersdn="ou=People,${suffix}"
+    groupsdn="ou=Group,${suffix}"
+    
+    userSmbHome=""
+    userProfile=""
+    userHomeDrive=""
+    
+    scope="sub"
+    hash_encrypt="SSHA"
+    crypt_salt_format="%s"
+    with_smbpasswd="0"
+    smbpasswd="/usr/bin/smbpasswd"
+    with_slappasswd="0"
+    slappasswd="/usr/sbin/slappasswd"
+
+Then populate the LDAP database with `smbldap-populate`
+> smbldap-populate -m 512 -a administrator
+
+This will add samba related stuff in he LDAP database and set the `administrator` user. You may have a few perl warnings then you can forget.
+
+Finaly grant to the administrator user the righ to join computers to the domain :
+> net -U administrator rpc rights grant 'MYDOMAIN\Domain Admins' SeMachineAccountPrivilege
+
+In case of error have a look to the logs in `var\log\samba\`.
+
 ## Install the MMC samba plugin
 
 > apt-get install python-mmc-samba mmc-web-samba
