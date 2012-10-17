@@ -311,6 +311,26 @@ Add the samba schema to LDAP schemas
 > gunzip /usr/share/doc/python-mmc-base/contrib/ldap/samba.schema.gz
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/samba.schema /etc/ldap/schema/
 
+Finally edit `/etc/mmc/plugins/samba.ini`
+
+    [main]
+    disable = 0
+    # Computers Locations
+    baseComputersDN = ou=Computers, %(baseDN)s
+    sambaConfFile = /etc/samba/smb.conf
+    sambaInitScript = /etc/init.d/smbd 
+    sambaAvSo = /usr/lib/samba/vfs/vscan-clamav.so
+    # Default SAMBA shares location
+    defaultSharesPath = /srv/samba/share
+    # You can specify authorized paths for share creation
+    # Default value is the defaultSharesPath value
+    # authorizedSharePaths = /shares, /opt, /srv
+    
+    # Default value when adding samba attributes to an user
+    # DELETE means the attibute is removed from the user LDAP entry
+    [userdefault]
+    sambaPwdMustChange = DELETE
+
 
 
 # Various tricks
