@@ -253,7 +253,7 @@ tell the LDAP admin password to samba
 > Setting stored password for "cn=admin,dc=mydomain,dc=com" in secrets.tdb
 
 Add the Samba SID in the ldap database
-> net getlocalsid MYDOMAIN
+> net getlocalsid MYDOMAIN  
 > SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
 
 To check the SID
