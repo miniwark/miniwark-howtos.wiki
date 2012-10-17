@@ -256,7 +256,16 @@ Add the Samba SID in the ldap database
 > net getlocalsid MYDOMAIN  
 > SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
 
-To check the SID
+If your are migrating:
+> service smbd stop
+> service nmbd stop
+> net setlocalsid S-1-5-21-9876543210-9876543210-987654321
+
+This will normany set you machine and domain SID to the previous one  
+To check:
+> net getdomainsid
+
+To check the SID in the LDAP database
 > slapcat | grep sambaDomainName  
 > dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com
 sambaDomainName: MYDOMAIN
