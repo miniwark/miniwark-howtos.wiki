@@ -1,3 +1,9 @@
+## Warning
+
+WORK IN PROGRESS - SOME PARTS DO NOT WORK YET:
+* Virtual aliases
+* Samba
+
 ## References
 Mandriva Directory Server : http://wiki.mandriva.com/fr/Mandriva_Directory_Server  
 Mandriva Management Console : http://mandriva-management-console.readthedocs.org  
@@ -180,10 +186,11 @@ You can use the example provided by MMC for [here](https://raw.github.com/mandri
 Here is an example:  
 The important part are LDAP settings, the `workgroup` and the `add machine` script. For the rest take the time to check the SAMBA manual.
 
-     [global]
+    [global]
         workgroup = MYDOMAIN
         netbios name = MYSERVER
-        server string = Mandriva Directory Server - SAMBA %v
+        server string = My Samba Server
+        interfaces = eth1, lo
         passdb backend = ldapsam:ldap://127.0.0.1/
         syslog = 0
         log file = /var/log/samba/log.%m
@@ -200,17 +207,16 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         preferred master = Yes
         domain master = Yes
         wins support = Yes
-        ldap ssl = off
         ldap admin dn = cn=admin,dc=mydomain,dc=com
-        ldap group suffix = ou=Groups
+        ldap group suffix = ou=Group
         ldap machine suffix = ou=Computers
         ldap passwd sync = yes
         ldap suffix = dc=mydomain,dc=com
-        ldap user suffix = ou=Users
+        ldap ssl = no
+        ldap user suffix = ou=People
         add share command = /usr/lib/mmc/add_change_share_script
         delete share command = /usr/lib/mmc/delete_share_script
         idmap config * : backend = tdb
-        invalid users = root
         admin users = administrator
         hosts allow = 127.0.0.1, 192.168.1.
         hosts deny = ALL
