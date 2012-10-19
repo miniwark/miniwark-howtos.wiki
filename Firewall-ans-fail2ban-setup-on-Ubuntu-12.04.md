@@ -1,4 +1,3 @@
-
 # firewall setup
 
 In this setup we have:
@@ -7,9 +6,10 @@ In this setup we have:
 * services restricted to the local network
 * service available only for localhost
 
-## First steeps
+## First steps
 We will we ufw to manage the firewall (iptables) so we need first to remove `apparmor` than may interfere with our config.
 > apt-get remove apparmor
+(this will need reboot to take full effect)
 
 Now we add a default deny rule for everything
 > ufw default deny
@@ -30,11 +30,13 @@ TODO: differentiate smtp/smtps
 ## SSH setup
 We want ssh only from the local network
 > ufw allow in on eth0 from 192.168.1.0/24 port 22
-and one ip from a friend admin from outside
+and eventually one ip from a friend admin from outside
 > ufw allow in on eth1 from 123.123.123.123 port 22
 
 We also add anti-brute force attack limitation
 > ufw limit ssh
+
+I recommend you to test the ssh rule before anything elese if you are working from ssh...
 
 ## Samba firewall setup
 In the `/etc/samba/smb.conf` Samba was setup to respond only to the local interface:
@@ -52,12 +54,44 @@ Because, even, if it's open to everyone by the firewall, it's close anyway by th
 The alternative would have been to explicitly setup samba on interfaces for the local network, something like:
 > ufw allow in on eth0 from 192.168.1.0/24 port 139,445 proto tcp
 > ufw allow in on eth0 from 192.168.1.0/24 port 137,138 proto udp
-> ufw allow out on eth0 to 192.168.1.0/24 port 139,445 proto tcp
-> ufw allow out on eth0 to 192.168.1.0/24 port 137,138 proto udp
 
-## Check the rules
+## Last steep
+> ufw enable
+
 We can list the rules with:
 > ufw status verbose
 
+    Status: active
+    Logging: on (low)
+    Default: deny (incoming), allow (outgoing)
+    New profiles: skip
+    
+    To                         Action      From
+    --                         ------      ----
+    80                         ALLOW IN    Anywhere
+    443                        ALLOW IN    Anywhere
+    25/tcp                     ALLOW IN    Anywhere
+    993                        ALLOW IN    Anywhere
+    995                        ALLOW IN    Anywhere
+    Anywhere on eth0           ALLOW IN    192.168.1.0/24 22
+    22                         LIMIT IN    Anywhere
+    137,138/udp (Samba)        ALLOW IN    Anywhere
+    139,445/tcp (Samba)        ALLOW IN    Anywhere
+    80                         ALLOW IN    Anywhere (v6)
+    443                        ALLOW IN    Anywhere (v6)
+    25/tcp                     ALLOW IN    Anywhere (v6)
+    993                        ALLOW IN    Anywhere (v6)
+    995                        ALLOW IN    Anywhere (v6)
+    137,138/udp (Samba (v6))   ALLOW IN    Anywhere (v6)
+    139,445/tcp (Samba (v6))   ALLOW IN    Anywhere (v6)
 
+I recommend you to check after the open port with nmap from inside and outside.
 
+## if something go wrong
+Disable ufw
+> ufw disable
+And eventually completly reset the rules
+> ufw reset
+
+## testing a rule
+> ufw --dry-run allow rule
