@@ -354,23 +354,24 @@ Finally edit `/etc/mmc/plugins/samba.ini`
     [userdefault]
     sambaPwdMustChange = DELETE
 
+#TODO
 
 # ClamAV intergration
 
 ClamAV libraries and manual scanner are already installed on Ubuntu but we need the daemon:
 > apt-get install clamav-daemon
 
-## integrate with samba
-
 ## integrate with postfix
 
+## integrate with samba
 
+Not available yet :(
+The recommended module is to use vscan-clamav in conjunction with Samba but:
+* there is no Debian/Ubuntu package actually
+* the project seems more or less staled
+* this is an on-demand scanner with mean than it can have performance issue if everybody is asking for the same file
 
-
-
-
-
-
+I will probably simply add a cron job to scan regularly the shares
 
 
 
