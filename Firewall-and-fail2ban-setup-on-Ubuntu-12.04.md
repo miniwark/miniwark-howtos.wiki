@@ -16,6 +16,8 @@ We will we ufw to manage the firewall (iptables) so we need first to remove `app
 Now we add a default deny rule for everything
 > ufw default deny
 
+This will disable everything, including service like mysql and ldap
+
 ## Apache setup
 > ufw allow http
 > ufw allow https
@@ -35,10 +37,11 @@ We want ssh only from the local network
 And eventually one ip from a friend admin from outside
 > ufw allow from 123.123.123.123 to any port 22
 
-We also add anti-brute force attack limitation
+We also add anti-brute force attack limitation (even from local network of course)
 > ufw limit ssh
 
-I recommend you to test the ssh rule before anything else if you are working from ssh...
+I recommend you to test the ssh rule before anything else if you are working from ssh
+as a mistake may forbid you to connect to your server.
 
 ## Samba firewall setup
 In the `/etc/samba/smb.conf` Samba was setup to respond only to the local interface:
@@ -53,9 +56,9 @@ In this case, the firewall rule is simply:
 
 Because, even, if it's open to everyone by the firewall, it's close anyway by the samba setup.
 
-The alternative would have been to explicitly setup samba on interfaces for the local network, something like:
-> ufw allow in on eth0 from 192.168.1.0/24 port 139,445 proto tcp
-> ufw allow in on eth0 from 192.168.1.0/24 port 137,138 proto udp
+The alternative would have been to explicitly setup samba for the local network with something like:
+> ufw allow from 192.168.1.0/24 to any port 139,445 proto tcp
+> ufw allow from 192.168.1.0/24 to any port 137,138 proto udp
 
 ## Last steep
 > ufw enable
