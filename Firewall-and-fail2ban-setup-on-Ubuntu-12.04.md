@@ -18,7 +18,7 @@ Now we add a default deny rule for everything
 > ufw allow http
 > ufw allow https
 or
-> ufw allow "Appache Full"
+> ufw allow "Apache Full"
 
 ## Mail services setup
 > ufw allow smtp
@@ -36,7 +36,7 @@ and eventually one ip from a friend admin from outside
 We also add anti-brute force attack limitation
 > ufw limit ssh
 
-I recommend you to test the ssh rule before anything elese if you are working from ssh...
+I recommend you to test the ssh rule before anything else if you are working from ssh...
 
 ## Samba firewall setup
 In the `/etc/samba/smb.conf` Samba was setup to respond only to the local interface:
@@ -85,13 +85,15 @@ We can list the rules with:
     137,138/udp (Samba (v6))   ALLOW IN    Anywhere (v6)
     139,445/tcp (Samba (v6))   ALLOW IN    Anywhere (v6)
 
-I recommend you to check after the open port with nmap from inside and outside.
+I recommend you to check after the open port with `nmap` from inside and outside.
 
 ## if something go wrong
 Disable ufw
 > ufw disable
-And eventually completly reset the rules
+And eventually completely reset the rules
 > ufw reset
 
 ## testing a rule
 > ufw --dry-run allow rule
+
+# fail2ban
