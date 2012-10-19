@@ -312,6 +312,13 @@ Finaly grant to the administrator user the righ to join computers to the domain 
 
 In case of error have a look to the logs in `var\log\samba\`.
 
+## Samba password policy
+In my case a want a never expire policy :
+> pdbedit -P "maximum password age" -C -1
+
+You can check your actual policy with :
+> dbedit -P "maximum password age"
+
 ## Install the MMC samba plugin
 
 > apt-get install python-mmc-samba mmc-web-samba
