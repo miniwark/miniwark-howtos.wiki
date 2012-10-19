@@ -10,7 +10,8 @@ In this setup we have:
 
 ## First steps
 We will we ufw to manage the firewall (iptables) so we need first to remove `apparmor` than may interfere with our config.
-> apt-get remove apparmor  
+> apt-get remove apparmor
+
 (this will need reboot to take full effect)
 
 Now we add a default deny rule for everything
@@ -33,13 +34,11 @@ TODO: differentiate smtp/smtps
 
 ## SSH setup
 We want ssh only from the local network
-> ufw allow from 192.168.1.0/24 to any port 22  
+> ufw allow from 192.168.1.0/24 port 22  
 or even more psychotic:
 > ufw allow in on eth0 from 192.168.1.0/24 port 22  
 Eventually we accept one ip from a friend admin from outside
-> ufw allow from 123.123.123.123 to any port 22  
-
-Or we can combine with the `limit` feature with will protect against anti-brute force attacks
+> ufw allow from 123.123.123.123 port 22  
 
 I recommend you to test the ssh rule before anything else if you are working from ssh
 as a mistake may forbid you to connect to your server.
