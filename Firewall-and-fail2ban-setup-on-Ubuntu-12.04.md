@@ -34,11 +34,10 @@ TODO: differentiate smtp/smtps
 ## SSH setup
 We want ssh only from the local network
 > ufw allow from 192.168.1.0/24 to any port 22
-And eventually one ip from a friend admin from outside
+or even more psychotic:
+> ufw allow in on eth0 from 192.168.1.0/24 port 22
+Eventually we accept one ip from a friend admin from outside
 > ufw allow from 123.123.123.123 to any port 22
-
-We also add anti-brute force attack limitation (even from local network of course)
-> ufw limit ssh
 
 I recommend you to test the ssh rule before anything else if you are working from ssh
 as a mistake may forbid you to connect to your server.
