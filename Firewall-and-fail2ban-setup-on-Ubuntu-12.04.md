@@ -31,7 +31,7 @@ or
 > ufw allow imaps  
 > ufw allow pop3s
 
-TODO: differentiate smtp/smtps
+**TODO: differentiate smtp/smtps**
 
 ## SSH setup
 We want ssh only from the local network
@@ -84,8 +84,7 @@ We can list the rules with:
     25/tcp                     ALLOW IN    Anywhere
     993                        ALLOW IN    Anywhere
     995                        ALLOW IN    Anywhere
-    Anywhere on eth0           ALLOW IN    192.168.1.0/24 22
-    22                         LIMIT IN    Anywhere
+    22                         LIMIT IN    192.168.1.0/24
     137,138/udp (Samba)        ALLOW IN    Anywhere
     139,445/tcp (Samba)        ALLOW IN    Anywhere
     80                         ALLOW IN    Anywhere (v6)
@@ -95,6 +94,7 @@ We can list the rules with:
     995                        ALLOW IN    Anywhere (v6)
     137,138/udp (Samba (v6))   ALLOW IN    Anywhere (v6)
     139,445/tcp (Samba (v6))   ALLOW IN    Anywhere (v6)
+
 
 I recommend you to check after the open port with `nmap` from inside and outside.
 
