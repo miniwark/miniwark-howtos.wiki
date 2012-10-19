@@ -191,40 +191,46 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         workgroup = MYDOMAIN
         netbios name = MYSERVER
         server string = My Samba Server
-        interfaces = eth1, lo
-        passdb backend = ldapsam:ldap://127.0.0.1/
+        # log options
         syslog = 0
         log file = /var/log/samba/log.%m
         max log size = 1000
-        time server = Yes
-        addprinter command = /usr/lib/mmc/add_printer_script
-        deleteprinter command = /usr/lib/mmc/delete_printer_script
-        add machine script = /usr/lib/mmc/add_machine_script '%u'
-        logon script = logon.bat
-        logon path = 
-        logon home = 
-        domain logons = Yes
-        os level = 65
-        preferred master = Yes
+        # domain setup
         domain master = Yes
+        preferred master = Yes
+        domain logons = Yes
         wins support = Yes
+        time server = Yes
+        os level = 65
+        # ldap and password options
         ldap admin dn = cn=admin,dc=mydomain,dc=com
-        ldap group suffix = ou=Group
-        ldap machine suffix = ou=Computers
-        ldap passwd sync = yes
         ldap suffix = dc=mydomain,dc=com
         ldap ssl = no
+        ldap group suffix = ou=Group
         ldap user suffix = ou=People
-        add share command = /usr/lib/mmc/add_change_share_script
-        delete share command = /usr/lib/mmc/delete_share_script
+        ldap machine suffix = ou=Computers
+        ldap passwd sync = yes
+        passdb backend = ldapsam:ldap://127.0.0.1/
         idmap config * : backend = tdb
         admin users = administrator
-        hosts allow = 127.0.0.1, 192.168.1.
-        hosts deny = ALL
         map acl inherit = Yes
+        # samba scripts
+        add machine script = /usr/lib/mmc/add_machine_script '%u'
+        add share command = /usr/lib/mmc/add_change_share_script
+        delete share command = /usr/lib/mmc/delete_share_script 
+        addprinter command = /usr/lib/mmc/add_printer_script
+        interdependent command = /usr/lib/mmc/delete_printer_script
+        # respond only for the local ip address (192.168.1.12 here)
+        interfaces = 192.168.1.12
+        bind interfaces only = yes
+        # forbid and hide common files
         veto files = /.*/
         hide files = /IPC$/Thumbs.db/
-    
+        # user logon options
+        logon script = logon.bat
+        logon path = 
+        logon home =   
+
     [netlogon]
         comment = Network Logon Service
         path = /etc/samba/scripts
