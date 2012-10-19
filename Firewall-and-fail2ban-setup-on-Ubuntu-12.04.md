@@ -21,7 +21,8 @@ This will disable everything, including service like mysql and ldap
 
 ## Apache setup
 > ufw allow http  
-> ufw allow https  
+> ufw allow https
+
 or
 > ufw allow "Apache Full"
 
@@ -34,9 +35,11 @@ TODO: differentiate smtp/smtps
 
 ## SSH setup
 We want ssh only from the local network
-> ufw allow from 192.168.1.0/24 port 22  
+> ufw allow from 192.168.1.0/24 port 22
+
 or even more psychotic:
-> ufw allow in on eth0 from 192.168.1.0/24 port 22  
+> ufw allow in on eth0 from 192.168.1.0/24 port 22
+
 Eventually we accept one ip from a friend admin from outside
 > ufw allow from 123.123.123.123 port 22  
 
