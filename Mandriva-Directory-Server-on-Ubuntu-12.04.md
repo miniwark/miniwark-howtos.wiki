@@ -355,6 +355,27 @@ Finally edit `/etc/mmc/plugins/samba.ini`
     sambaPwdMustChange = DELETE
 
 
+# ClamAV intergration
+
+ClamAV libraries and manual scanner are already installed on Ubuntu but we need the daemon:
+> apt-get install clamav-daemon
+
+## integrate with samba
+
+## integrate with postfix
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Various tricks
 
