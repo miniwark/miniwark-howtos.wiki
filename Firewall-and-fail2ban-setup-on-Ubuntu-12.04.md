@@ -4,10 +4,9 @@ https://help.ubuntu.com/community/UFW
 # firewall setup
 
 In this setup we have:
-* two network cards: eth0 for local network and eth1 for public services
-* service than we want to be available everywhere
-* services restricted to the local network
-* service available only for localhost
+* we have service than we want to be available everywhere (e.g. apache)
+* services restricted to the local network (e.g. ssh)
+* service available only for localhost (e.g. mysql)
 
 ## First steps
 We will we ufw to manage the firewall (iptables) so we need first to remove `apparmor` than may interfere with our config.
@@ -32,9 +31,9 @@ TODO: differentiate smtp/smtps
 
 ## SSH setup
 We want ssh only from the local network
-> ufw allow in on eth0 from 192.168.1.0/24 port 22
-and eventually one ip from a friend admin from outside
-> ufw allow in on eth1 from 123.123.123.123 port 22
+> ufw allow from 192.168.1.0/24 to any port 22
+And eventually one ip from a friend admin from outside
+> ufw allow from 123.123.123.123 to any port 22
 
 We also add anti-brute force attack limitation
 > ufw limit ssh
