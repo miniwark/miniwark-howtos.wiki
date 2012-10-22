@@ -2,7 +2,6 @@
 
 WORK IN PROGRESS - SOME PARTS DO NOT WORK YET:
 * Samba
-* antivirus + spam + sieve filtering
 * The how-to need a bit of rewriting
 
 ## Objective
@@ -153,7 +152,7 @@ To in-coming and out-coming emails.
 
 The spam and mail filtering will be delegated by postfix to amavis. And amavis will use spamassassin and clamav.
 
-There is a nice how-to for this steep at [Ubuntu wiki](https://help.ubuntu.com/community/PostfixAmavisNew)
+There is a very nice how-to for this steep at [Ubuntu wiki](https://help.ubuntu.com/community/PostfixAmavisNew). Just go to follow it and come back here.
 
 When your done you can tests antivirus and spam filtering:  
 * Send to yourself a message with one of the EICAR test file from [here](http://www.eicar.org/85-0-Download.html)
@@ -177,7 +176,7 @@ By default, the spam is deleted on Ubuntu as configured in `/etc/amavis/conf.d/2
     # Spam is delivered
     $final_spam_destiny       = D_PASS;                     
     
-    # we whant to alert postmaster about viruses
+    # we want to alert postmaster about viruses
     $virus_admin = "postmaster\@$mydomain";
     
     #------------ Do not modify anything below this line -------------
@@ -191,7 +190,9 @@ Normally at this point:
 * virus are quarantined, ans postmaster receive a notification about them
 * Spam have flags in them but are relayed to the user
 
-For the Spam, we will use Dovecot Pigeonhole Sieve snterpreter to put them in the Junk folder (see above).
+
+
+For the Spam, we will use Dovecot Pigeonhole Sieve interpreter to sort them in the Junk folder (see above).
 
 ## Configure Dovecot
 
