@@ -155,8 +155,43 @@ The spam and mail filtering will be delegated by postfix to amavis. And amavis w
 
 There is a nice how-to for this steep at [Ubuntu wiki](https://help.ubuntu.com/community/PostfixAmavisNew)
 
+When your done you can tests antivirus and spam filtering:  
+* Send to yourself a message with one of the EICAR test file from [here](http://www.eicar.org/85-0-Download.html)
+* send you a message with the spam test line in the body of the mail:
 
+    XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X
 
+Then check the mail logs `/var/log/mail.log` to verify than both message have been deleted witch is the default Ubuntu behavior.
+
+### Keep the spam !
+
+By default, the spam is deleted on Ubuntu as configured in `/etc/amavis/conf.d/21-ubuntu_defaults`. I prefer to keep the spam in the Junk folder of the mailbox in case of false positives. We then edit the `/ect/amavis/conf.d/50-user` file witch will override the default one:
+
+    use strict;
+    
+    # Place your configuration directives here.  They will override those in
+    # earlier files.
+    # See /usr/share/doc/amavisd-new/ for documentation and examples of
+    # the directives you can use in this file
+    
+    # Spam is delivered
+    $final_spam_destiny       = D_PASS;                     
+    
+    # we whant to alert postmaster about viruses
+    $virus_admin = "postmaster\@$mydomain";
+    
+    #------------ Do not modify anything below this line -------------
+    1;  # ensure a defined return
+
+You can read `/etc/amavis/conf.d/21-ubuntu_defaults` to see other default filtering like black and white lists. If you need to add things, it's better to add them only in `/ect/amavis/conf.d/50-user` as other files may me changed during Ubuntu upgrades.
+
+**Warning:** In any case do no bounce virus and/or try to send a virus alert to the sender as they are most probably forged.
+
+Normally at this point:
+* virus are quarantined, ans postmaster receive a notification about them
+* Spam have flags in them but are relayed to the user
+
+For the Spam, we will use Sieve to put them in the Junk folder.
 
 ## Configure Dovecot
 
