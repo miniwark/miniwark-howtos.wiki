@@ -5,14 +5,6 @@ WORK IN PROGRESS - SOME PARTS DO NOT WORK YET:
 * antivirus + spam + sieve support
 * The how-to need a bit of rewriting
 
-## References
-Mandriva Directory Server: http://wiki.mandriva.com/fr/Mandriva_Directory_Server  
-Mandriva Management Console @ ReadTheDocs : http://mandriva-management-console.readthedocs.org  
-Mandriva Directory Server On Debian Etch : http://www.howtoforge.com/mandriva-directory-server-on-debian-etch  
-Mandriva Directory Server On Debian Squeeze: http://www.isalo.org/wiki.debian-fr/index.php?title=Debian_Squeeze:_LDAP_-_Mandriva_Directory_Server_%28MDS%29  
-Mandriva Directory Server on Ubuntu 10.4 (russian): http://gordeev.pro/2010/07/mds-na-ubuntu-10-4/  
-MMC generic install: http://mds.mandriva.org/content/MMC/install/en/mmc-generic-installation.html  
-
 ## Objective
 Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  
 We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange, Print server
@@ -152,6 +144,21 @@ Finally you can check your postfix configuration with
 
 Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
 
+# Spamassassin and ClamAV support
+
+This steep is optional, and will not really interact with MMC itself. It's just recommended to:
+* Add spam filtering
+* Add virus filtering
+To in-coming and out-coming emails.
+
+The spam and mail filtering will be delegated by postfix to amavis. And amavis will use spamassassin and clamav.
+
+There is a nice how-to for this steep at [Ubuntu wiki](https://help.ubuntu.com/community/PostfixAmavisNew)
+
+
+
+
+
 ## Configure Dovecot
 
 Dovecot is used for
@@ -218,6 +225,9 @@ If you prefer of for more security you can setup all this with a firewall e.g.:
 > ufw deny imap  
 > ufw deny pop3  
 > ufw deny pop3s
+
+
+
 
 
 # Configure samba
@@ -472,3 +482,12 @@ I have also added `cn`, `ou` and `dc`
 
 ## backup the LDAP database
 > slapcat -v -l /home/backup/ldap.ldif
+
+
+# References
+Mandriva Directory Server: http://wiki.mandriva.com/fr/Mandriva_Directory_Server  
+Mandriva Management Console @ ReadTheDocs : http://mandriva-management-console.readthedocs.org  
+Mandriva Directory Server On Debian Etch : http://www.howtoforge.com/mandriva-directory-server-on-debian-etch  
+Mandriva Directory Server On Debian Squeeze: http://www.isalo.org/wiki.debian-fr/index.php?title=Debian_Squeeze:_LDAP_-_Mandriva_Directory_Server_%28MDS%29  
+Mandriva Directory Server on Ubuntu 10.4 (russian): http://gordeev.pro/2010/07/mds-na-ubuntu-10-4/  
+MMC generic install: http://mds.mandriva.org/content/MMC/install/en/mmc-generic-installation.html  
