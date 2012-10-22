@@ -146,6 +146,32 @@ You can check your postfix configuration with
 
 Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
 
+
+## Configure Postfix
+
+
+
+
+## Configure Dovecot
+
+We will only use `imap` and èimaps` support, we so first check we make sure to remove `dovecot-pop3d`:
+
+> apt-get remove dovecot-pop3d
+
+For more security (in case of an unwanted install of dovecot-pop3d) we edit `/etc/dovecot/dovecot.conf`
+
+    # Enable installed protocols
+    #!include_try /usr/share/dovecot/protocols.d/*.protocol
+    protocols = imap
+
+Ubuntu 12.04 use dovecot2, witch have depreciated the `imaps` protocol in this line,
+so we do not need to add it here (it's setup in `/etc/dovecot/conf.d/10-master.conf`).
+
+
+
+
+
+
 ## Dovecot support
 Dovecot is used for
 * delivery with dovecot-lta
