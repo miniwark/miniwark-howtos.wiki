@@ -144,7 +144,7 @@ Finally you can check your postfix configuration with
 
 Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
 
-# Spamassassin and ClamAV support
+### Spamassassin and ClamAV support
 
 This steep is optional, and will not really interact with MMC itself. It's just recommended to:
 * Add spam filtering
@@ -154,7 +154,6 @@ To in-coming and out-coming emails.
 The spam and mail filtering will be delegated by postfix to amavis. And amavis will use spamassassin and clamav.
 
 There is a nice how-to for this steep at [Ubuntu wiki](https://help.ubuntu.com/community/PostfixAmavisNew)
-
 
 
 
