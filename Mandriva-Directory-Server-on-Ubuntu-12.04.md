@@ -175,12 +175,17 @@ By default, the spam is deleted on Ubuntu as configured in `/etc/amavis/conf.d/2
     
     # Spam is delivered
     $final_spam_destiny       = D_PASS;                     
-    
+
+    # No need for subject tag, header are enough 
+    $sa_spam_subject_tag = '';
+ 
     # we want to alert postmaster about viruses
     $virus_admin = "postmaster\@$mydomain";
     
     #------------ Do not modify anything below this line -------------
     1;  # ensure a defined return
+
+As you can see i have also added a postmaster warning about viruses and removed the ***SPAM*** flag in the mail subject as, i sort them based on header flagd added by spamassasin.
 
 You can read `/etc/amavis/conf.d/21-ubuntu_defaults` to see other default filtering like black and white lists. If you need to add things, it's better to add them only in `/ect/amavis/conf.d/50-user` as other files may me changed during Ubuntu upgrades.
 
