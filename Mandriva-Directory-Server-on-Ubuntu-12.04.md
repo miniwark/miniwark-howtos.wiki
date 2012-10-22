@@ -155,6 +155,41 @@ Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
 
 ## Configure Dovecot
 
+Dovecot is used for
+* mail delivery with dovecot-lta
+* Imap server
+
+**TODO: slas auth ???**
+
+
+### Mail delivery and mailbox configuration
+
+For the mail delivery edit postfix `/etc/postfix/main.cf` and replace procmail delivery by dovecot-lda:
+
+    mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT"
+
+We now setup the mailbox as the Maildir format by editing `/etc/dovecot/conf.d/10-mail.conf`:
+
+    mail_location = maildir:~/.Maildir
+
+Note than i have decide to hide, so the users will not see it if connect to their home folder with Samba. This will avoid them to delete the folder by mistake.
+
+Finally we tell to dovecot to create the mailbox if he did not exist yet by editing `/etc/dovecot/conf.d/15-lda.conf`:
+
+    lda_mailbox_autocreate = yes
+    lda_mailbox_autosubscribe = yes
+
+### MMC mail plugin configuration
+Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot mail delivery configuration
+
+    [userdefault]
+    # For Postfix delivery
+    #mailbox = %homeDirectory%/Maildir/
+    # For Dovecot delivery
+    mailbox = maildir:%homeDirectory%/.Maildir/
+
+### Protocols configuration
+
 We will only use `imap` and `imaps` support, we so first check we make sure to remove `dovecot-pop3d`:
 
 > apt-get remove dovecot-pop3d
@@ -179,39 +214,11 @@ without encryption will users are forced to use `imaps`.
         #port = 143
       }
 
-
-
-
-
-## Dovecot support
-Dovecot is used for
-* delivery with dovecot-lta
-* Imap server
-
-slas auth ???
-
-For the dovecot delivery edit postfix `/etc/postfix/main.cf`
-and replace procmail delivery by :
-
-    mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT"
-
-Edit `/etc/dovecot/conf.d/10-mail.conf`
-
-    mail_location = maildir:~/.Maildir
-
-Edit `/etc/dovecot/conf.d/15-lda.conf`
-
-    lda_mailbox_autocreate = yes
-    lda_mailbox_autosubscribe = yes
-
-## Configure the mmc mail plugin
-Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot deliver configuration
-
-    [userdefault]
-    # For Postfix delivery
-    #mailbox = %homeDirectory%/Maildir/
-    # For Dovecot delivery
-    mailbox = maildir:%homeDirectory%/.Maildir/
+If you prefer of for more security you can setup all this with a firewall e.g.:
+> ufw allow imaps  
+> ufw deny imap  
+> ufw deny pop3  
+> ufw deny pop3s
 
 
 # Configure samba
