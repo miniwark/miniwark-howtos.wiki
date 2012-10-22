@@ -1,7 +1,6 @@
 ## Warning
 
 WORK IN PROGRESS - SOME PARTS DO NOT WORK YET:
-* Virtual aliases
 * Samba
 * The how-to need a bit of rewriting
 
@@ -138,13 +137,15 @@ Edit `/etc/postfix/main.cf`
 
 Create a `/etc/postfix/ldap-aliases.cf` file
 
-    server_host = 127.0.0.1
-    search_base = ou=People,dc=mydomain,dc=com
-    query_filter = (&(objectClass=mailAcount)(mailalias=%s)(mailenable=OK))
-    result_attribute = maildrop
+    search_base = ou=People,dc=lazaret,dc=unice,dc=fr
+    query_filter = (&(objectClass=mailAccount)(mailalias=%u)(mailenable=OK))
     version = 3
 
-You can check your postfix configuration with
+You can test the postfix-ldap configuration with :
+> postmap -v -q test@mydomain.com ldap:/etc/postfix/ldap-aliases.cf
+where test@mydomain.com is a virtual mail created with MMC.
+
+Finally you can check your postfix configuration with
 > postfix check
 
 Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
