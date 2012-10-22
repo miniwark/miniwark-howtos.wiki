@@ -2,7 +2,7 @@
 
 WORK IN PROGRESS - SOME PARTS DO NOT WORK YET:
 * Samba
-* antivirus + spam + sieve support
+* antivirus + spam + sieve filtering
 * The how-to need a bit of rewriting
 
 ## Objective
@@ -191,13 +191,14 @@ Normally at this point:
 * virus are quarantined, ans postmaster receive a notification about them
 * Spam have flags in them but are relayed to the user
 
-For the Spam, we will use Sieve to put them in the Junk folder.
+For the Spam, we will use Dovecot Pigeonhole Sieve snterpreter to put them in the Junk folder (see above).
 
 ## Configure Dovecot
 
 Dovecot is used for
 * mail delivery with dovecot-lta
 * Imap server
+* Sieve filtering
 
 **TODO: slas auth ???**
 
@@ -260,8 +261,48 @@ If you prefer of for more security you can setup all this with a firewall e.g.:
 > ufw deny pop3  
 > ufw deny pop3s
 
+### Sieve filtering
 
+Sieve is a language used to filter mail. User can write their own script as some mail clients (e.g. roudcube webmail with one of the sieve plugins). We will add the feature and create a default filtering rule to sort spams in the Junk folder of the users.
 
+First install packages pour Dovecot Pigeonhole sieve interpreter:
+> apt-get install dovecot-sieve dovecot-managesieved
+
+If you have edited the protocol line `/etc/dovecot/dovecot.conf` the we need to add the managesieve server plugin:
+    protocols = imap sieve
+
+If not, then Ubuntu normally have already activated it.
+
+We also nee to tell to dovecot-lda to filter mail with sieve in `/etc/dovecot/conf.d/15-lda.conf`:
+
+    protocol lda {
+      # Space separated list of plugins to load (default is global mail_plugins).
+      mail_plugins = $mail_plugins sieve
+    }
+
+Note than the first plugin in `/etc/dovecot/dovecot.conf` is for the managesieve server and the secondary is to add sieve language capabity to the dovecot delivery agent.
+
+As for the the Maildir folder i want to hide the sieve folder to the users. Edit `/etc/dovecot/conf.d/90-sieve.conf`
+
+    sieve_dir = ~/.sieve
+
+Like this the basic users will not delete the folder by mistake. I give the job to create/edit sieve script to mail reader plugins.
+
+In the same file we will edit the `sieve_before` option to add a default Spam filtering feature (see above).
+This is the place where you may add other global sieve scripts.
+
+    sieve_before = /etc/dovecot/sieve_before
+
+Create the directory and add inside the spam sieve filters as `01-spam.sieve`
+
+    require "fileinto";
+    # Move spam into Junk folder
+    if header :contains "X-Spam-Flag" ["YES"] {
+        fileinto "Junk";
+        stop;
+    }
+
+This one is very basic and use the `X-Spam-Flag` header added by spamassassin. You may want to add more fine grained filters based on `X-Spam-Score` or `X-Spam-Level`. For example to delete any spam above a certain level.
 
 
 # Configure samba
