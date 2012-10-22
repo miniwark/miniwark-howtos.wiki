@@ -129,7 +129,9 @@ with "root" for user and the admin LDAP password
 ### In case of errors
 * check the logs in `/var/log/mmc/mmc-agent.log`
 
-## Add the LDAP mail aliases to postfix
+## Configure Postfix
+
+### Add the LDAP mail aliases to postfix
 Edit `/etc/postfix/main.cf`
 
     alias_maps = hash:/etc/aliases, ldap:/etc/postfix/ldap-aliases.cf
@@ -146,12 +148,6 @@ You can check your postfix configuration with
 > postfix check
 
 Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
-
-
-## Configure Postfix
-
-
-
 
 ## Configure Dovecot
 
