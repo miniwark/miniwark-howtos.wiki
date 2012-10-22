@@ -2,6 +2,7 @@
 
 WORK IN PROGRESS - SOME PARTS DO NOT WORK YET:
 * Samba
+* antivirus + spam + sieve support
 * The how-to need a bit of rewriting
 
 ## References
@@ -134,6 +135,7 @@ with "root" for user and the admin LDAP password
 Edit `/etc/postfix/main.cf`
 
     alias_maps = hash:/etc/aliases, ldap:/etc/postfix/ldap-aliases.cf
+    alias_database = hash:/etc/aliases
 
 Create a `/etc/postfix/ldap-aliases.cf` file
 
