@@ -104,6 +104,9 @@ Disable ufw:
 And eventually completely reset the rules:
 > ufw reset
 
+## to remove a service 
+> ufw delete allow service 
+
 ## testing a rule
 > ufw --dry-run allow rule
 
