@@ -52,6 +52,7 @@ You can check the spam database statistics with:
 > sa-learn --dump magic | grep am
 
 Witch will give you something like:
+
     0.000          0          **0**          0  non-token data: **nspam**
     0.000          0          **1**          0  non-token data: **nham**
 
@@ -70,4 +71,21 @@ You can check again the learning process:
 > sa-learn --dump magic | grep am  
 >0.000          0        100          0  non-token data: nspam  
 >0.000          0          1          0  non-token data: nham
+
+Continue like this until you have a last 200 spams
+
+To be effective spamassassin also need to learn ham. The 'Mark as non spam' button in roundcube will add a few little by little in `/var/mail/sa-learn/spam` but i may be long before you get enought.
+
+In this case open your regular inbox with roundcube and check than there is no remaining spams. It's important to catch them all as they me be learned as 'non-spam'. When your done the make spamassassin learn ham from your mailbox:
+
+> sa-learn --ham /home/myseltf/.Maildir/cur 
+
+You may do the same for the contact@mydomain.com mailbox if you have the right to do so.
+
+
+TODO cron scripts
+
+Alternative
+dovecot-spam
+
 
