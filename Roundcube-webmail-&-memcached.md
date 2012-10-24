@@ -10,7 +10,7 @@ Edit roundcube config file `roudcube/config/main.inc.php`
 Eventually edit the cache size in `/etc/memcached.conf`  
 
     # memory
-   -m 255
+    -m 255
 
 Do this only if needed by tracking the memcached memory usage with:
 
