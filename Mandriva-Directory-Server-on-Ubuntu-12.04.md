@@ -44,9 +44,18 @@ Edit the `/etc/apt/sources.list` file to add
 > cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf  
 > /etc/init.d/apache2 restart
 
-Eventualy edit the `/etc/apache2/conf.d/mmc.conf` file to :
-* restric allow IPs
-* move to https
+Eventually edit `/etc/apache2/conf.d/mmc.conf` to restrict allowed connections.  
+For example to allow only localhost and localnet:
+
+    <Directory /usr/share/mmc>
+         AllowOverride None
+         Order deny,allow     
+         deny from all
+         allow from 127.0.0.1
+         allow from 192.168.1.0/24                      
+         php_flag short_open_tag on
+         php_flag magic_quotes_gpc on
+    </Directory>
 
 ## Activate xml-rpc for the agent
 xml-rpc is used by the mmc-agent to communicate with the web frontend  
