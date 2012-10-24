@@ -21,7 +21,7 @@ Do this only if needed by tracking the memcached memory usage with:
 > stats  
 > quit
 
-or `memcstat` from libmemcached-tools package or [memcache-top](http://code.google.com/p/memcache-top/) or web interfaces like [Cacti](http://dealnews.com/developers/cacti/memcached.html) or phpmemcacheadmin(http://code.google.com/p/phpmemcacheadmin/)
+or `memcstat` from libmemcached-tools package or [memcache-top](http://code.google.com/p/memcache-top/) or web interfaces like [Cacti](http://dealnews.com/developers/cacti/memcached.html) or [phpmemcacheadmin](http://code.google.com/p/phpmemcacheadmin/)
 
 Restart memcached and apache
 
