@@ -41,10 +41,10 @@ Edit the `/etc/apt/sources.list` file to add
 (in our case we do not need DNS, proxy, squid, dhcp, openXchange and print servers)
 
 ## Activate the MMC web frontend
-> cp /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf  
+> ln -s /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf 
 > /etc/init.d/apache2 restart
 
-Eventually edit `/etc/apache2/conf.d/mmc.conf` to restrict allowed connections.  
+Eventually edit `/etc/mmc/apache/mmc.conf` to restrict allowed connections.  
 For example to allow only localhost and localnet:
 
     <Directory /usr/share/mmc>
