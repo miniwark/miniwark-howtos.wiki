@@ -310,6 +310,11 @@ Create the directory and add inside the spam sieve filters as `01-spam.sieve`
 
 This one is very basic and use the `X-Spam-Flag` header added by spamassassin. You may want to add more fine grained filters based on `X-Spam-Score` or `X-Spam-Level`. For example to delete any spam above a certain level.
 
+Finally compile the script:
+
+> sievec /etc/dovecot/sieve_before/01-spam.sieve
+
+(this will avoid lda permission errors in your logs)
 
 # Configure samba
 
