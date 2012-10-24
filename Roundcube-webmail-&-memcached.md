@@ -5,7 +5,10 @@ Install memcached
 
 Edit roundcube config file `roudcube/config/main.inc.php`
 
+    $rcmail_config['imap_cache'] = 'memcache';
+    $rcmail_config['session_storage'] = 'memcache';
     $rcmail_config['memcache_hosts'] = array('localhost:11211');
+    
 
 Eventually edit the cache size in `/etc/memcached.conf`  
 
