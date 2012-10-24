@@ -17,7 +17,7 @@ Eventually edit the cache size in `/etc/memcached.conf`
 
 Do this only if needed by tracking the memcached memory usage with:
 
-> telnet 10.10.1.24 23456  
+> telnet localhost 11211  
 > stats  
 > quit
 
