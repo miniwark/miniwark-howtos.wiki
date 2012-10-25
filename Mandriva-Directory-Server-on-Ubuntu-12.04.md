@@ -399,9 +399,9 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
     
 (paths for your shares must be created)
 
-## start or restart samba
-> service smbd restart  
-> service nmbd restart
+## stop samba
+> service smbd stop  
+> service nmbd stop
 
 tell the LDAP admin password to samba
 > smbpasswd -w secret  
@@ -411,9 +411,7 @@ Add the Samba SID in the ldap database
 > net getlocalsid MYDOMAIN  
 > SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
 
-If your are migrating:
-> service smbd stop  
-> service nmbd stop  
+If your are migrating use instead:
 > net setlocalsid S-1-5-21-9876543210-9876543210-987654321
 
 This will normany set you machine and domain SID to the previous one  
