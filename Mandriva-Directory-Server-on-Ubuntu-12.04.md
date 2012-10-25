@@ -459,6 +459,10 @@ Then populate the LDAP database with `smbldap-populate`
 
 This will add samba related stuff in he LDAP database and set the `administrator` user. You may have a few perl warnings then you can forget.
 
+Start samba:
+> service smbd start
+> service nmbd start
+
 Finaly grant to the administrator user the righ to join computers to the domain :
 > net -U administrator rpc rights grant 'MYDOMAIN\Domain Admins' SeMachineAccountPrivilege
 
