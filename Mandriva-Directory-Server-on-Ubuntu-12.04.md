@@ -412,8 +412,8 @@ Add the Samba SID in the ldap database
 > SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
 
 If your are migrating:
-> service smbd stop
-> service nmbd stop
+> service smbd stop  
+> service nmbd stop  
 > net setlocalsid S-1-5-21-9876543210-9876543210-987654321
 
 This will normany set you machine and domain SID to the previous one  
@@ -422,8 +422,8 @@ To check:
 
 To check the SID in the LDAP database
 > slapcat | grep sambaDomainName  
-> dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com
-sambaDomainName: MYDOMAIN
+> dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com  
+> sambaDomainName: MYDOMAIN
 
 Edit the smbldap-tool config files  
 Edit `/etc/smbldap-tools/smbldap_bind.conf`
