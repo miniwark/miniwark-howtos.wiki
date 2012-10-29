@@ -55,14 +55,16 @@ In the `/etc/samba/smb.conf` Samba was setup to respond only to the local interf
     hosts allow = 127.0.0.1 192.168.1.
     hosts deny = ALL
 
-So, even if the server have another public IP address it will respond only to the local one, even without a firewall setup. 
-
-In this case, the port are considered as 'closed' for the external world.
-
-Personally i prefer 'not responding ports' are the corresponding rules:
+So, even if the server have another public IP address it will respond only to the local one, even without a firewall setup. But, as we have closed everything by default with the firewall, we need to open the samba ports for the local network:
 
 > ufw allow from 192.168.1.0/24 to any port 139,445 proto tcp  
 > ufw allow from 192.168.1.0/24 to any port 137,138 proto udp
+
+Like this we have two barriers:
+ * the firewall one who open the ports only from the local network
+ * the samba one, who refuse connections except from localhost and local network
+
+Without the firewall, samba would refuse access, but the ports are still 'open' to the outside world, and can be see by port scanning tools.
 
 ## Last steep
 > ufw enable
