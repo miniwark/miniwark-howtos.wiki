@@ -52,17 +52,15 @@ as a mistake may forbid you to connect to your server.
 ## Samba firewall setup
 In the `/etc/samba/smb.conf` Samba was setup to respond only to the local interface:
 
-    interfaces = 192.168.1.12
-    bind interfaces only = yes
+    hosts allow = 127.0.0.1 192.168.1.
+    hosts deny = ALL
 
-So, even if the server have another public IP address it will respond only to the local one, even without a firewall setup.
+So, even if the server have another public IP address it will respond only to the local one, even without a firewall setup. 
 
-In this case, the firewall rule is simply:
-> ufw allow samba
+In this case, the port are considered as 'closed' for the external world.
 
-Because, even, if it's open to everyone by the firewall, it's close anyway by the samba setup.
+Personally i prefer 'not responding ports' are the corresponding rules:
 
-The alternative would have been to explicitly setup samba for the local network with something like:
 > ufw allow from 192.168.1.0/24 to any port 139,445 proto tcp  
 > ufw allow from 192.168.1.0/24 to any port 137,138 proto udp
 
