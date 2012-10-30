@@ -1,4 +1,4 @@
-DRAFT !!!
+**DRAFT !!!**
 
 By default spamassassin have user based rules and bayesian databases. We change this to a site wide setup in `/etc/spamassassin/local.cf`:
 
@@ -83,9 +83,14 @@ In this case open your regular inbox with roundcube and check than there is no r
 You may do the same for the contact@mydomain.com mailbox if you have the right to do so.
 
 
-TODO cron scripts
+# Add cron scripts for regular learning
 
-Alternative
-dovecot-spam
+After a wile you can ask to cron to do the learning for you:
+
+
+
+
+**Alternative**
+**dovecot-spam**
 
 
