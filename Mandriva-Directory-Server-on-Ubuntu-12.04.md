@@ -115,7 +115,7 @@ Edit `/etc/mmc/plugins/base.ini`
     password = {base64}c2VjcmV0
 
 ## Create the user backup directory
-> mkdir /srv/samba/archives
+> mkdir /home/archives
 
 ## Test the install
 Test the agent:  
@@ -393,7 +393,7 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         read only = No
         create mask = 0755
     [archives]
-        path = /srv/samba/archives
+        path = /home/archives
         valid users = administrator
         browseable = No 
     
