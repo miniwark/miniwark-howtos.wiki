@@ -85,10 +85,15 @@ You may do the same for the contact@mydomain.com mailbox if you have the right t
 
 # Add cron scripts for regular learning
 
-After a wile you can ask to cron to do the learning for you:
+After a wile, you can ask to cron to do the learning for you.
+In /etc/cron.weekly (or daily) create a `learn-spam` script:
 
+    #!/bin/sh
+    # learn spam and ham
+    sa-learn --spam /var/mail/sa-learn/spam > /dev/null
+    sa-learn --ham /var/mail/sa-learn/ham > /dev/null
 
-
+> chown +x learn-script
 
 **Alternative**
 **dovecot-spam**
