@@ -14,6 +14,16 @@ For python 2.7
 > cd begotemp  
 > python setup.py develop  
 
+Begotemp may need the last development version of anuket. 
+In this case change like this after 'pip install pyramid':
+> git clone git@github.com:lazaret/anuket.git
+> cd anuket
+> python setup.py develop
+> cd..
+> git clone git@github.com:miniwark/begotemp.git  
+> cd begotemp  
+> python setup.py develop  
+
 # Configure Circus
 
 # Reference
