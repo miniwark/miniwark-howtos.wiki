@@ -28,10 +28,9 @@ or
 
 ## Mail services setup
 > ufw allow smtp  
+> ufw allow submission  
 > ufw allow imaps  
-> ufw allow pop3s
-
-**TODO: differentiate smtp/smtps**
+This open ports : 25 / 587 / 993
 
 ## SSH setup
 We want ssh only from the local network
