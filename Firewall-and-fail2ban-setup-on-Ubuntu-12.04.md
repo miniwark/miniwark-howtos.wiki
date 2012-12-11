@@ -32,6 +32,11 @@ or
 > ufw allow imaps  
 This open ports : 25 / 587 / 993
 
+You can be more restrictive for incommings mails if your are dehind a mail relay. Instead of ``ufw allow smtp`` who open port 25 to the rest of the world you can use rules like:  
+> ufw allow from XXX.XXX.XXX.XXX to any port 25 proto tcp  
+where ``XXX.XXX.XXX.XXX`` is the mail server who relay mail for you (your ISP for example).
+Be careful, this can be dangerous, so double tests than you are correctly receiving emails.
+
 ## SSH setup
 We want ssh only from the local network
 > ufw allow from 192.168.1.0/24 to any port 22
