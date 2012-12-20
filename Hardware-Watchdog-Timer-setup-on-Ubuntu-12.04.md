@@ -40,10 +40,12 @@ Personality i have decided than for
 - a 5 minutes countdown (300 secs)
 - a reboot as action
 
-So it is necessary to configure the hardware timer. We will do it with `ipmitool` but it also can probably be done from the IPMI interface provided by the manufacturer on boot or remotly.
+The way to go is to setup them during the loading of the kernel modules. Edit /etc/modules ans add this line at the end:
+    ipmi_watchdog timeout=300 action=reset
 
-First we change the countdown and the action
-> ipmitool mc watchdog
+At next boot time, the module will be charged in the kernel with the options.
+
+Note: It is also probably to setup this option with `bmc-watchdog` tool and with the manufacturer Bios tools but i have not tested this options.
 
 ## Configure the daemon
 
@@ -64,6 +66,10 @@ Warning: There is two obvious cases where the daemon can't speak anymore to the 
  * The daemon itself have die
 
 The first case, is the expected behavior (reboot if crashed) but you may add service monitor utilities (like _monit_) to avoid the second case.
+
+## Testing
+
+After reboot.
 
 ## Deactivate the watchdog
 
