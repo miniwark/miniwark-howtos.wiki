@@ -21,7 +21,7 @@ Add the tools to check and manage IPMI:
 And install the Watchdog daemon :
 > apt-get install watchdog  
 
-## Configure
+## Configure the hardware timer
 
 Before configuration you can check the hardware watchdog timer status with :
 > ipmitool mc watchdog get
@@ -34,17 +34,45 @@ Before configuration you can check the hardware watchdog timer status with :
     Initial Countdown:      15 sec
     Present Countdown:      15 sec
 
-In this case, the timeout is only 15 seconds, the Watchdowg is inactive and it will perform no actions.
+In this case, the timeout is only 15 seconds, the Watchdog is inactive and it will perform no actions.
 
-To activate the watchdog set the `watchdog-device` and èinterval` parameters in `/etc/watchdog.conf`:
+Personality i have decided than for
+- a 5 minutes countdown (300 secs)
+- a reboot as action
+
+So it is necessary to configure the hardware timer. We will do it with `ipmitool` but it also can probably be done from the IPMI interface provided by the manufacturer on boot or remotly.
+
+First we change the countdown and the action
+> ipmitool mc watchdog
+
+## Configure the daemon
+
+To activate the watchdog daemon set the `watchdog-device` `interval` parameters in `/etc/watchdog.conf`:
 
    watchdog-device        = /dev/watchdog
-   interval               = 10
+   interval               = 5
 
-and reload the daemon:
-> service watchdog restart
+and start the daemon:
+> service watchdog start
 
-# References
+The job of the daemon is to reset the Watchdog timer every 5 seconds (the `interval` parameter). If the daemon can't speak to the timer then the countdown will continue until 0 witch will initiate the timer action (generally a reboot). 
+
+The daemon can also force an action if it is configured to do so (for example halt the computer if the temperature is to high or launch a custom script).
+
+Warning: There is two obvious cases where the daemon can't speak anymore to the hardware timer:
+ * The system have crashed or is overloaded
+ * The daemon itself have die
+
+The first case, is the expected behavior (reboot if crashed) but you may add service monitor utilities (like _monit_) to avoid the second case.
+
+## Deactivate the watchdog
+
+You may need to deactivate the watchdog for maintenance stuff.
+
+> ipmitool mc watchdog off
+> service watchdog stop
+
+## References
 http://publib.boulder.ibm.com/infocenter/lnxinfo/v3r0m0/index.jsp?topic=%2Fliaai%2Fipmi%2Fliaaiipmiwatchdog.htm
 http://buttersideup.com/docs/howto/IPMI_on_Debian.html
 http://ipmitool.sourceforge.net/manpage.html
