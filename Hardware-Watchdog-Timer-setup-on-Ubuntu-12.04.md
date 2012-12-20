@@ -5,7 +5,8 @@ The Hardware Watchdog Timer is a tool provided by IPMI on servers. It is general
 We need first to install the watchdog daemon :
 > apt-get install watchdog  
 
-And a tool to check and manage IPMI
+And the tools to check and manage IPMI
+> apt-get install openipmi
 > apt-get install ipmitool
 
 
