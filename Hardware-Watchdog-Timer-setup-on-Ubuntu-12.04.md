@@ -12,7 +12,7 @@ Witch will list at last:
  * ipmi_si
  * ipmi_msghandler
 
-## Add the IPM tools and the watchdog daemon
+## Add the IPM tools and the Watchdog daemon
 
 Add the tools to check and manage IPMI:  
 > apt-get install openipmi  
@@ -23,7 +23,7 @@ And install the Watchdog daemon :
 
 ## Configure
 
-You can the hardware watchdog timer initial status with :
+Before configuration you can check the hardware watchdog timer status with :
 > ipmitool mc watchdog get
 
     Watchdog Timer Use:     Reserved (0x00)
@@ -31,8 +31,18 @@ You can the hardware watchdog timer initial status with :
     Watchdog Timer Actions: No action (0x00)
     Pre-timeout interval:   1 seconds
     Timer Expiration Flags: 0x00
-    **Initial Countdown:      15 sec**
+    Initial Countdown:      15 sec
     Present Countdown:      15 sec
+
+In this case, the timeout is only 15 seconds, the Watchdowg is inactive and it will perform no actions.
+
+To activate the watchdog set the `watchdog-device` and èinterval` parameters in `/etc/watchdog.conf`:
+
+   watchdog-device        = /dev/watchdog
+   interval               = 10
+
+and reload the daemon:
+> service watchdog restart
 
 # References
 http://publib.boulder.ibm.com/infocenter/lnxinfo/v3r0m0/index.jsp?topic=%2Fliaai%2Fipmi%2Fliaaiipmiwatchdog.htm
