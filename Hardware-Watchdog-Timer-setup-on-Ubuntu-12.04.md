@@ -53,14 +53,14 @@ Make sure also to keeps this options in the file to give a hight priority to the
     realtime         = yes
     priority         = 1
 
-The reboot in case of freeze is the default action. If you want to perform something else 
-
 By default the `impi_watchdog` module is not automatically loaded by the kernel. You need to explicitly add it at the end of  `/etc/modules`:
 
     loop
     lp
     rtc
     ipmi_watchdog
+
+The reboot (reset) in case of freeze is the default action. Other actions are 'none', 'power_cycle' and 'power_off'. To change the action it may be necessary to use `modprobe` or edit the `/etc/modules` but i have not tested this.
 
 ### The machinery
 
