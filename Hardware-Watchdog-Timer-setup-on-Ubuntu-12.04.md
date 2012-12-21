@@ -8,6 +8,7 @@ When done, the kernel modules for IPMI will be automatically added at the next b
 > lsmod | grep ipmi  
 
 Witch will list at last:
+
     ipmi_devintf
     ipmi_si
     ipmi_msghandler
@@ -21,9 +22,9 @@ Add the tools to check and manage IPMI:
 And install the Watchdog daemon :
 > apt-get install watchdog  
 
-## Configure the hardware timer
+## Configure the watchdog
 
-Before configuration you can check the hardware watchdog timer status with :
+Before configuration you can check the hardware watchdog timer status :
 > ipmitool mc watchdog get
 
     Watchdog Timer Use:     Reserved (0x00)
@@ -36,26 +37,33 @@ Before configuration you can check the hardware watchdog timer status with :
 
 In this case, the timeout is only 15 seconds, the Watchdog is inactive and it will perform no actions.
 
-Personality i have decided than for
-- a 5 minutes countdown (300 secs)
-- a reboot as action
+Personality i have decided for this options: 
+* a 5 minutes countdown (300 secs)
+* a ping from the daemon every 10 seconds
+* a reboot in case of freeze
 
-The way to go is to setup them during the loading of the kernel modules. Edit /etc/modules ans add this line at the end:
+For this we need to edit the watchdog daemon config file `/etc/watchdog.conf`:
+
+   watchdog-device   = /dev/watchdog
+   watchdog-timeout  = 300
+   interval          = 10
+
+Make sure also to keeps this options in the file to give a hight priority to the watchdog daemon:
+
+    realtime         = yes
+    priority         = 1
+
+The reboot in case of freeze is the default action. If you want to perform something else 
+
+By default the `impi_watchdog` module is not automatically loaded by the kernel. You need to explicitly add it at the end of  `/etc/modules`:
+
+    loop
+    lp
+    rtc
     ipmi_watchdog
-
-At the next boot, the module will be charged in the kernel with the options.
 
 Note: It is also probably to setup this option with `bmc-watchdog` tool and with the manufacturer Bios tools but i have not tested this options.
 
-## Configure the daemon
-
-To activate the watchdog daemon set the `watchdog-device` `interval` parameters in `/etc/watchdog.conf`:
-
-   watchdog-device        = /dev/watchdog
-   interval               = 5
-
-and start the daemon:
-> service watchdog start
 
 The job of the daemon is to reset the Watchdog timer every 5 seconds (the `interval` parameter). If the daemon can't speak to the timer then the countdown will continue until 0 witch will initiate the timer action (generally a reboot). 
 
@@ -77,7 +85,12 @@ After reboot test first than all the necessary modules are loaded:
     ipmi_watchdog
     ipmi_msghandler
 
-Then check the hardware timer status:
+Check the daemon
+> service watchdog status
+
+     * watchdog is running
+
+Check the hardware timer status:
 > ipmitool mc watchdog get
 
     Watchdog Timer Use:     SMS/OS (0x44)
@@ -85,14 +98,10 @@ Then check the hardware timer status:
     Watchdog Timer Actions: Hard Reset (0x01)
     Pre-timeout interval:   0 seconds
     Timer Expiration Flags: 0x00
-    Initial Countdown:      60 sec
-    Present Countdown:      59 sec
+    Initial Countdown:      300 sec
+    Present Countdown:      292 sec
 
-Finaly check the daemon
-> service watchdog status
-
-     * watchdog is running
-    
+If you do it a few times, you will see the countdown be regulary reset by the daemon.
 
 ## Deactivate the watchdog
 
@@ -102,6 +111,7 @@ You may need to deactivate the watchdog for maintenance stuff.
 > service watchdog stop
 
 ## References
+http://manpages.ubuntu.com/manpages/precise/man5/watchdog.conf.5.html
 http://publib.boulder.ibm.com/infocenter/lnxinfo/v3r0m0/index.jsp?topic=%2Fliaai%2Fipmi%2Fliaaiipmiwatchdog.htm
 http://buttersideup.com/docs/howto/IPMI_on_Debian.html
 http://ipmitool.sourceforge.net/manpage.html
