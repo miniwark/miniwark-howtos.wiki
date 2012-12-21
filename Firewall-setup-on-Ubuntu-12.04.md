@@ -102,7 +102,8 @@ I recommend you to check after the open port with `nmap` from inside and outside
 
 ## if something go wrong
 Disable ufw:
-> ufw disable  
+> ufw disable
+
 And eventually completely reset the rules:
 > ufw reset
 
