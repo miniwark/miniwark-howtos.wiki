@@ -107,7 +107,7 @@ If you do it a few times, you will see the countdown be regularly reset by the d
 
 You may need to deactivate the watchdog for maintenance stuff.
 
-> ipmitool mc watchdog off
+> ipmitool mc watchdog off  
 > service watchdog stop
 
 ## References
