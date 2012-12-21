@@ -62,14 +62,12 @@ By default the `impi_watchdog` module is not automatically loaded by the kernel.
     rtc
     ipmi_watchdog
 
-Note: It is also probably to setup this option with `bmc-watchdog` tool and with the manufacturer Bios tools but i have not tested this options.
+The job of the daemon is to reset the Watchdog timer every 5 seconds (the `interval` parameter). If the daemon can't speak to the timer (kernel panic, memory freeze, etc.) then the countdown will continue until 0. When the countdown is 0 then the action is done (a reboot by default). 
 
+The daemon can also force an action if it is configured to do so (for example halt the computer if the temperature is to high or launch a custom script). See the Watchdog man page for this other options.
 
-The job of the daemon is to reset the Watchdog timer every 5 seconds (the `interval` parameter). If the daemon can't speak to the timer then the countdown will continue until 0 witch will initiate the timer action (generally a reboot). 
-
-The daemon can also force an action if it is configured to do so (for example halt the computer if the temperature is to high or launch a custom script).
-
-Warning: There is two obvious cases where the daemon can't speak anymore to the hardware timer:
+### Warning 
+There is two obvious cases where the daemon can't speak anymore to the hardware timer:
  * The system have crashed or is overloaded
  * The daemon itself have die
 
