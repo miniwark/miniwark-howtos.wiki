@@ -44,9 +44,9 @@ Personality i have decided for this options:
 
 For this we need to edit the watchdog daemon config file `/etc/watchdog.conf`:
 
-   watchdog-device   = /dev/watchdog
-   watchdog-timeout  = 300
-   interval          = 10
+    watchdog-device   = /dev/watchdog
+    watchdog-timeout  = 300
+    interval          = 10
 
 Make sure also to keeps this options in the file to give a hight priority to the watchdog daemon:
 
