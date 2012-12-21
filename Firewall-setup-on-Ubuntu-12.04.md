@@ -1,7 +1,4 @@
-# References
-https://help.ubuntu.com/community/UFW
-
-# firewall setup
+# Firewall setup
 
 In this setup we have:
 * we have service than we want to be available everywhere (e.g. apache)
@@ -99,7 +96,6 @@ We can list the rules with:
     137,138/udp (Samba (v6))   ALLOW IN    Anywhere (v6)
     139,445/tcp (Samba (v6))   ALLOW IN    Anywhere (v6)
 
-
 I recommend you to check after the open port with `nmap` from inside and outside.
 
 ## if something go wrong
@@ -114,4 +110,5 @@ And eventually completely reset the rules:
 ## testing a rule
 > ufw --dry-run allow rule
 
-# fail2ban
+# References
+https://help.ubuntu.com/community/UFW
