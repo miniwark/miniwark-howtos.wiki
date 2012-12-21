@@ -1,6 +1,4 @@
-DRAFT!!!
-
-Install memcached
+Install Memcached
 > apt-get install memcached php5-memcache
 
 Edit roundcube config file `roudcube/config/main.inc.php`
@@ -21,9 +19,13 @@ Do this only if needed by tracking the memcached memory usage with:
 > stats  
 > quit
 
-or `memcstat` from libmemcached-tools package or [memcache-top](http://code.google.com/p/memcache-top/) or web interfaces like [Cacti](http://dealnews.com/developers/cacti/memcached.html) or [phpmemcacheadmin](http://code.google.com/p/phpmemcacheadmin/)
-
-Restart memcached and apache
+Restart `memcached` and `apache`
 
 > service memcached restart  
 > service apache2 restart
+
+If you want to track Memcached, you can use various tools like:
+* `memcstat` from libmemcached-tools package
+* [memcache-top](http://code.google.com/p/memcache-top/) 
+* [Cacti](http://dealnews.com/developers/cacti/memcached.html)
+* [phpMemcachedAdmin](http://code.google.com/p/phpmemcacheadmin/)
