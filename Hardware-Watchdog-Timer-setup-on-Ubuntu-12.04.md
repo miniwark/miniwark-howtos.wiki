@@ -8,9 +8,9 @@ When done, the kernel modules for IPMI will be automatically added at the next b
 > lsmod | grep ipmi  
 
 Witch will list at last:
- * ipmi_devintf
- * ipmi_si
- * ipmi_msghandler
+    ipmi_devintf
+    ipmi_si
+    ipmi_msghandler
 
 ## Add the IPM tools and the Watchdog daemon
 
@@ -41,9 +41,9 @@ Personality i have decided than for
 - a reboot as action
 
 The way to go is to setup them during the loading of the kernel modules. Edit /etc/modules ans add this line at the end:
-    ipmi_watchdog timeout=300 action=reset
+    ipmi_watchdog
 
-At next boot time, the module will be charged in the kernel with the options.
+At the next boot, the module will be charged in the kernel with the options.
 
 Note: It is also probably to setup this option with `bmc-watchdog` tool and with the manufacturer Bios tools but i have not tested this options.
 
@@ -69,7 +69,30 @@ The first case, is the expected behavior (reboot if crashed) but you may add ser
 
 ## Testing
 
-After reboot.
+After reboot test first than all the necessary modules are loaded:
+> lsmod | grep ipmi
+
+    ipmi_devintf
+    ipmi_si
+    ipmi_watchdog
+    ipmi_msghandler
+
+Then check the hardware timer status:
+> ipmitool mc watchdog get
+
+    Watchdog Timer Use:     SMS/OS (0x44)
+    Watchdog Timer Is:      Started/Running
+    Watchdog Timer Actions: Hard Reset (0x01)
+    Pre-timeout interval:   0 seconds
+    Timer Expiration Flags: 0x00
+    Initial Countdown:      60 sec
+    Present Countdown:      59 sec
+
+Finaly check the daemon
+> service watchdog status
+
+     * watchdog is running
+    
 
 ## Deactivate the watchdog
 
