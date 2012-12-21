@@ -1,3 +1,3 @@
-> cp /usr/share/doc/ifupdown/examples/check-mac-address.sh /etc/network
-> chmod +x /etc/network/check-mac-address.sh
+> cp /usr/share/doc/ifupdown/examples/get-mac-address.sh /etc/network  
+> chmod +x /etc/network/get-mac-address.sh
 
