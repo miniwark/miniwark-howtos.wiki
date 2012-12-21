@@ -1,3 +1,5 @@
+This is a list of links various external howtows than i have find useful.
+
 ### NUT & UPS
 
 * [Monitoring a UPS with NUT on Ubuntu Server ](http://thehomeserverhandbook.com/2012/02/28/monitoring_ups/)
