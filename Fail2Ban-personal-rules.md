@@ -104,12 +104,12 @@ This is a variation of the above jail but for the Apache error log.
     # try to access to admin directory
     failregex = [[]client <HOST>[]] File does not exist: .*admin.*
 
-    # various suspect access
-                [[]client <HOST>[]] File does not exist: .*vtigercrm.*
+    # vtiger suspect access
+                
 
     ignoreregex =
 
-Simply here, i do not use Vtiger and do not ave an ``admin`` directory.
+I do not use _Vtiger_ and do not ave an ``admin`` directory so nobody is expected to go there.
 
 The corresponding ``jail.local`` setup:
 
