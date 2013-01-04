@@ -141,6 +141,6 @@ maxretry = 1
 ```
 
 ## Roundcube webmail jail
-(Roundcube webmail)[http://roundcube.net/] is a popular web mail client. It is possible to add a plugin to log failed login attempts.
+[Roundcube webmail](http://roundcube.net/) is a popular web mail client. It is possible to add a plugin to log failed login attempts.
 
 See [here](http://mattrude.com/projects/roundcube-fail2ban-plugin/) for more infos.
