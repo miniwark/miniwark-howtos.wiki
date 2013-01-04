@@ -26,7 +26,7 @@ logpath  = /var/log/apache*/*error.log
 maxretry = 1
 ```
 
-I am using ``maxretry=1`` to ban as soon as possible because there is a reaction time before than fail2ban catch something suspicious.
+I am using ``maxretry=1`` to ban as soon as possible because there is a reaction time before than fail2ban catch something suspicious. Even with this setup, there can have many attempts by a suspicious user before his ban. See the [Fail2ban manual](http://www.fail2ban.org/wiki/index.php/MANUAL_0_8#Reaction_time) for more infos.
 
 # Personal Apache jails
 
@@ -39,7 +39,10 @@ I have write or adapt a few personal jails to complete the default ones:
 This jails are saved under ``/etc/fail2ban/filter.d`` and must be activated in the ``jail.local`` file.
 
 ### apache-clientdenied jail
-```ini
+
+This jail check for attempt to access forbidden places. For example, if you have set-up reserved directories on you web server with a ``.htaccess`` file.
+
+```text
 # Fail2Ban configuration file
 # Author: Miniwark
 
@@ -48,10 +51,22 @@ failregex = [[]client <HOST>[]] client denied by server configuration
 ignoreregex = 
 ```
 
+The corresponding ``jail.local`` setup:
+```ini
+[apache-clientdenied]
+# ban clients who try to access to forbidden places
+enabled  = true 
+port     = http,https
+filter   = apache-clientdenied
+logpath  = /var/log/apache*/*error.log
+maxretry = 1
+```
+This jail is aggressive, but i am still waiting for legitimates users to complain about it.
+
 ### apache-nokiddies jail
 
-This jail try to catch for automated vulnerability scripts. This scripts tests for know vulnerabilities. They can be legitimate if your are doing yourself the test, but are certainly not if done by someone else.
-```ini
+This jail try to catch vulnerability scanners tools. This scanners tests for know vulnerabilities. They generally are legitimate if your are using them yourself for checking the security of your own server, but they are certainly not if done by someone else. You have a list of some of this tools on [sectools.org](http://sectools.org/tag/web-scanners/) but there are many more.
+```text
 # Fail2Ban configuration file
 # Author: Miniwark
 
@@ -99,7 +114,7 @@ maxretry = 1
 ### apache-nokiddies2 jail
 
 This is a variation of the above jail but for the Apache error log.
-```ini
+```text
 # Fail2Ban configuration file
 # Author: Miniwark
 
