@@ -2,10 +2,121 @@ _Fail2ban_ is a tool who use iptable to ban suspicious people for a while. It is
 
 ## Fail2ban setup
 
-For the install and setup just follow the [Ubuntu How-to](http://help.ubuntu.com/community/Fail2ban). Main important option to take care in ``jail.conf`` are ``ignoreip`` and ``destemail``. 
+For the install and setup just follow the [Ubuntu How-to](http://help.ubuntu.com/community/Fail2ban). 
 
-For the jails, it is highly recommended to activate at last the ``ssh`` jail. For the other jails i prefer to configure them directly in the ``jail.local`` file.
+For the jails i configure them all in ``jail.local`` configuration file instead of ``jail.conf`` to avoid merges during updates. Main important option to take care are ``ignoreip`` and ``destemail``. 
 
-## Personal jails
+For the jails, it is highly recommended to activate at last the ``ssh`` jail. For the other jails i have mainly setup Apache related jails.
 
+## Default Apache jails
 
+Fail2ban come up by default with a few Apache jails. I activate the following ones :
+* apache-auth
+* apache-noscript
+* apache-badbots
+
+I am a bit aggressive as i consider one attack to be enough to ban except for ``apache-auth`` where i allow user to make a few retry to type their password. Generally my jail setup is like this :
+
+    [apache-noscript]
+    # ban script kiddies looking for setup.php and so on
+    enabled  = true
+    port     = http,https
+    filter   = apache-noscript
+    logpath  = /var/log/apache*/*error.log
+    maxretry = 1
+
+I am using ``maxretry=1`` to ban as soon as possible because there is a reaction time before than fail2ban catch something suspicious.
+
+# Personal Apache jails
+
+I have write or adapt a few personal jails to complete the default ones:
+
+* apache-clientdenied
+* apache-nokiddies
+* apache-nokiddies2
+
+This jails are saved under ``/etc/fail2ban/filter.d`` and must be activated in the ``jail.local`` file.
+
+### apache-clientdenied jail
+
+    # Fail2Ban configuration file
+    # Author: Miniwark
+    
+    [Definition]
+    failregex = [[]client <HOST>[]] client denied by server configuration
+    ignoreregex = 
+
+### apache-nokiddies jail
+
+This jail try to catch for automated vulnerability scripts. This scripts tests for know vulnerabilities. They can be legitimate if your are doing yourself the test, but are certainly not if done by someone else.
+
+    # Fail2Ban configuration file
+    # Author: Miniwark
+
+    [Definition]
+
+    failregex = ^<HOST> .*"GET .*w00tw00t
+    # try to access to admin directory
+                ^<HOST> .*"GET .*admin.* 403
+                ^<HOST> .*"GET .*admin.* 404
+    # try to access to install directory
+                ^<HOST> .*"GET .*install.* 404
+    # try to access to phpmyadmin
+                ^<HOST> .*"GET .*dbadmin.* 404
+                ^<HOST> .*"GET .*myadmin.* 404
+                ^<HOST> .*"GET .*MyAdmin.* 404
+                ^<HOST> .*"GET .*mysql.* 404
+                ^<HOST> .*"GET .*websql.* 404
+                ^<HOST> .*"GET \/pma\/.* 404
+    # try to access to wordpress (we use another CMS)
+                ^<HOST> .*"GET .*wp-content.* 404
+                ^<HOST> .*"GET .*wp-login.* 404
+    # try to access to typo3 (we use another CMS)
+                ^<HOST> .*"GET .*typo3.* 404
+    # try to access to tomcat (we do not use it)      
+                ^<HOST> .*"HEAD .*manager.* 404
+    # try to access various strange scripts and malwares
+                ^<HOST> .*"HEAD .*blackcat.* 404
+                ^<HOST> .*"HEAD .*sprawdza.php.* 404
+
+    ignoreregex = 
+
+This is my personal setup, mainly done by looking for strange 404 errors in the Apache access log. You can see for example, than i ban everyone who try to access to the Wordpress login page, witch is certainly suspicious because i am using another CMS.
+
+The corresponding ``jail.local`` setup:
+
+    [apache-nokiddies]
+    # ban script kiddies
+    enabled  = true
+    port     = http,https
+    filter   = apache-nokiddies
+    logpath  = /var/log/apache*/*access.log
+    maxretry = 1
+
+### apache-nokiddies2 jail
+
+This is a variation of the above jail but for the Apache error log.
+
+    # Fail2Ban configuration file
+    # Author: Miniwark
+
+    [Definition]
+    # try to access to admin directory
+    failregex = [[]client <HOST>[]] File does not exist: .*admin.*
+
+    # various suspect access
+                [[]client <HOST>[]] File does not exist: .*vtigercrm.*
+
+    ignoreregex =
+
+Simply here, i do not use Vtiger and do not ave an ``admin`` directory.
+
+The corresponding ``jail.local`` setup:
+
+    [apache-nokiddies-2]
+    # ban some more script kiddies
+    enabled  = true
+    port     = http,https
+    filter   = apache-nokiddies-2
+    logpath  = /var/log/apache*/*error.log
+    maxretry = 1
