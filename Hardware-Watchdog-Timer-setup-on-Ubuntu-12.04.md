@@ -2,7 +2,7 @@ The Hardware Watchdog Timer is a tool provided by IPMI on servers. It is general
 
 ## Activate Watchdog in the bios
 
-The Hardware Watchdog Timer must first be enable from the bios to be effective. You may also activate remotely if your server have a specific administration tool this (like Dell DRAC or HP iLo).
+The Hardware Watchdog Timer must first be enable from the bios to be effective. You may also activate remotely if your server have a specific administration tool this (like Dell DRAC).
 
 When done, the kernel modules for IPMI will be automatically added at the next boot. You can check them with:
 > lsmod | grep ipmi  
