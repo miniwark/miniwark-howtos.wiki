@@ -6,7 +6,7 @@ In this setup we have:
 * service available only for localhost (e.g. mysql)
 
 ## First steps
-We will we ufw to manage the firewall (iptables) so we need first to remove `apparmor` than may interfere with our config.
+We will use `ufw` to manage the firewall (`iptables`) so we need first to remove `apparmor` than may interfere with our config.
 > apt-get remove apparmor
 
 (this will need reboot to take full effect)
