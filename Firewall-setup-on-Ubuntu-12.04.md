@@ -27,6 +27,7 @@ or
 > ufw allow smtp  
 > ufw allow submission  
 > ufw allow imaps  
+
 This open ports : 25 / 587 / 993
 
 You can be more restrictive for incoming mails if your are behind a mail relay. Instead of ``ufw allow smtp`` who open port 25 to the rest of the world you can use rules like:
