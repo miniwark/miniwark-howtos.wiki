@@ -1,3 +1,6 @@
+# Warning
+**This How-to is outdated, it may be useful... or not...**
+
 # Firewall setup
 
 In this setup we have:
