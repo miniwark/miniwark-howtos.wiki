@@ -1,3 +1,6 @@
+# Warning
+**This How-to is outdated, it may be useful... or not...**
+
 Install Memcached
 > apt-get install memcached php5-memcache
 
