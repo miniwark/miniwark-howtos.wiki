@@ -1,3 +1,6 @@
+# Warning
+**This How-to is outdated, it may be useful... or not...**
+
 The Hardware Watchdog Timer is a tool provided by IPMI on servers. It is generally used to automatically reboot the computer if this one crash or hang for too long. It can also be used to force stop a server in case of heat problem.
 
 ## Activate Watchdog in the bios
