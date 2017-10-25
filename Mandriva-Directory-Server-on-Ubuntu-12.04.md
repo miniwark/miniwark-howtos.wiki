@@ -1,44 +1,45 @@
-## Warning
+# Warning
+This HOWTOW is outdated, it may be useful... or not...
+Also, the Samba par was never fully writed 
 
-WORK IN PROGRESS - SOME PARTS DO NOT WORK YET:
-* Samba
-* The how-to need a bit of rewriting
 
 ## Objective
-Install Mandriva Directory Server with : OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  
-We do not install : Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange, Print server
+Install Mandriva Directory Server with: OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  .
+We do not install: Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange, Print server.
+
 
 ## Install prerequistes
 
-###LDAP
+### LDAP
 > apt-get install slapd ldap-utils libltdl7 libodbc1 libperl5.14 libslp1
 
-####NSS-LDAP
+### NSS-LDAP
 > apt-get install  libnss-ldap auth-client-config ldap-auth-client ldap-auth-config libpam-ldap
 
-###Mail
+### Mail
 > apt-get install postfix posfix-ldap dovecot-core dovecot-imapd
 
-###Mail tools
-
-###Samba
+### Samba
 > apt-get install samba-common samba-common-bin acl libtalloc2 libtdb1 libwbclient0
 
-###Python prerequistes for Mandriva management console
+### Python prerequistes for Mandriva management console
 > apt-get install python-ldap python-support python-twisted-web python-configobj python-pylibacl python-smbpasswd
 
-###MMC console prerequistes (mmc-web-base)
+### MMC console prerequistes (mmc-web-base)
 > apt-get install apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common
+
 
 ## Add the MMC repository
 Edit the `/etc/apt/sources.list` file to add
 
 > deb http://mds.mandriva.org/pub/mds/debian squeeze main
 
+
 ## Install MMC components
 > apt-get install mmc-agent python-mmc-base python-mmc-core python-mmc-mail mmc-web-base mmc-web-mail
 
 (in our case we do not need DNS, proxy, squid, dhcp, openXchange and print servers)
+
 
 ## Activate the MMC web frontend
 > ln -s /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf 
@@ -46,21 +47,24 @@ Edit the `/etc/apt/sources.list` file to add
 
 Eventually edit `/etc/mmc/apache/mmc.conf` to restrict allowed connections.  
 For example to allow only localhost and localnet:
+```
+<Directory /usr/share/mmc>
+    AllowOverride None
+    Order deny,allow     
+    deny from all
+    allow from 127.0.0.1
+    allow from 192.168.1.0/24                      
+    php_flag short_open_tag on
+    php_flag magic_quotes_gpc on
+</Directory>
+```
 
-    <Directory /usr/share/mmc>
-         AllowOverride None
-         Order deny,allow     
-         deny from all
-         allow from 127.0.0.1
-         allow from 192.168.1.0/24                      
-         php_flag short_open_tag on
-         php_flag magic_quotes_gpc on
-    </Directory>
 
 ## Activate xml-rpc for the agent
 xml-rpc is used by the mmc-agent to communicate with the web frontend  
 Edit the `/etc/default/mmc-agent` file and set :
 > ENABLE=yes
+
 
 ## Configure LDAP
 > dkpg-reconfigure slapd
@@ -82,6 +86,7 @@ Copy the needed mmc schemas:
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
 
+
 ## Configure NNS-LDAP
 > dkpg-reconfigure ldap-auth-config
 
@@ -97,25 +102,31 @@ Copy the needed mmc schemas:
 </table>
 
 Edit `/etc/nsswitch.conf` :
+```
+passwd:     files ldap
+shadow:     files ldap
+group:      files ldap
+```
 
-    passwd:     files ldap
-    shadow:     files ldap
-    group:      files ldap
 
 ## Generate the base64 password
-This is not realy secure, is just a bit of obfuscation
+This is not secure, it's just a bit of obfuscation
 > python -c 'print("secret").encode("base64")'  
 > c2VjcmV0
+
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
 Edit `/etc/mmc/plugins/base.ini`
+```
+baseDN = dc=mydomain, dc=com  
+password = {base64}c2VjcmV0
+```
 
-    baseDN = dc=mydomain, dc=com  
-    password = {base64}c2VjcmV0
 
 ## Create the user backup directory
 > mkdir /home/archives
+
 
 ## Test the install
 Test the agent:  
@@ -129,19 +140,22 @@ with "root" for user and the admin LDAP password
 ### In case of errors
 * check the logs in `/var/log/mmc/mmc-agent.log`
 
+
 ## Configure Postfix
 
 ### Add the LDAP mail aliases to postfix
 Edit `/etc/postfix/main.cf`
-
-    alias_maps = hash:/etc/aliases, ldap:/etc/postfix/ldap-aliases.cf
-    alias_database = hash:/etc/aliases
+```
+alias_maps = hash:/etc/aliases, ldap:/etc/postfix/ldap-aliases.cf
+alias_database = hash:/etc/aliases
+```
 
 Create a `/etc/postfix/ldap-aliases.cf` file
-
-    search_base = ou=People,dc=lazaret,dc=unice,dc=fr
-    query_filter = (&(objectClass=mailAccount)(mailalias=%u)(mailenable=OK))
-    version = 3
+```
+search_base = ou=People,dc=lazaret,dc=unice,dc=fr
+query_filter = (&(objectClass=mailAccount)(mailalias=%u)(mailenable=OK))
+version = 3
+```
 
 You can test the postfix-ldap configuration with :
 > postmap -v -q test@mydomain.com ldap:/etc/postfix/ldap-aliases.cf
@@ -150,14 +164,14 @@ where test@mydomain.com is a virtual mail created with MMC.
 Finally you can check your postfix configuration with
 > postfix check
 
-Check also `/var/log/mail.err` and `/var/log/mail.log` for errors
+Check also `/var/log/mail.err` and `/var/log/mail.log` for errors.
 
 ### Spamassassin and ClamAV support
 
-This steep is optional, and will not really interact with MMC itself. It's just recommended to:
+This steep is optional, and will not interact with MMC itself. It's just recommended to:
 * Add spam filtering
 * Add virus filtering
-To in-coming and out-coming emails.
+to coming-in and coming-out emails.
 
 The spam and mail filtering will be delegated by postfix to amavis. And amavis will use spamassassin and clamav.
 
@@ -174,39 +188,39 @@ Then check the mail logs `/var/log/mail.log` to verify than both message have be
 ### Keep the spam !
 
 By default, the spam is deleted on Ubuntu as configured in `/etc/amavis/conf.d/21-ubuntu_defaults`. I prefer to keep the spam in the Junk folder of the mailbox in case of false positives. We then edit the `/ect/amavis/conf.d/50-user` file witch will override the default one:
+```
+use strict;
 
-    use strict;
-    
-    # Place your configuration directives here.  They will override those in
-    # earlier files.
-    # See /usr/share/doc/amavisd-new/ for documentation and examples of
-    # the directives you can use in this file
-    
-    # Spam is delivered
-    $final_spam_destiny       = D_PASS;                     
+# Place your configuration directives here.  They will override those in
+# earlier files.
+# See /usr/share/doc/amavisd-new/ for documentation and examples of
+# the directives you can use in this file
 
-    # No need for subject tag, header are enough 
-    $sa_spam_subject_tag = '';
- 
-    # we want to alert postmaster about viruses
-    $virus_admin = "postmaster\@$mydomain";
-    
-    #------------ Do not modify anything below this line -------------
-    1;  # ensure a defined return
+# Spam is delivered
+$final_spam_destiny       = D_PASS;                     
 
-As you can see i have also added a postmaster warning about viruses and removed the ***SPAM*** flag in the mail subject as, i sort them based on header flagd added by spamassasin.
+# No need for subject tag, header are enough 
+$sa_spam_subject_tag = '';
+
+# we want to alert postmaster about viruses
+$virus_admin = "postmaster\@$mydomain";
+
+#------------ Do not modify anything below this line -------------
+1;  # ensure a defined return
+```
+
+As you can see I have also added a postmaster warning about viruses and removed the ***SPAM*** flag in the mail subject as, I sort them based on header flagd added by spamassasin.
 
 You can read `/etc/amavis/conf.d/21-ubuntu_defaults` to see other default filtering like black and white lists. If you need to add things, it's better to add them only in `/ect/amavis/conf.d/50-user` as other files may me changed during Ubuntu upgrades.
 
 **Warning:** In any case do no bounce virus and/or try to send a virus alert to the sender as they are most probably forged.
 
 Normally at this point:
-* virus are quarantined, ans postmaster receive a notification about them
+* virus are quarantined, and postmaster receive a notification about them
 * Spam have flags in them but are relayed to the user
 
-
-
 For the Spam, we will use Dovecot Pigeonhole Sieve interpreter to sort them in the Junk folder (see above).
+
 
 ## Configure Dovecot
 
@@ -215,46 +229,47 @@ Dovecot is used for
 * Imap server
 * Sieve filtering
 
-**TODO: slas auth ???**
-
-
 ### Mail delivery and mailbox configuration
 
 For the mail delivery edit postfix `/etc/postfix/main.cf` and replace procmail delivery by dovecot-lda:
-
-    mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT"
-
+```
+mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT"
+```
 We now setup the mailbox as the Maildir format by editing `/etc/dovecot/conf.d/10-mail.conf`:
+```
+mail_location = maildir:~/.Maildir
+```
 
-    mail_location = maildir:~/.Maildir
-
-Note than i have decide to hide, so the users will not see it if connect to their home folder with Samba. This will avoid them to delete the folder by mistake.
+Note than I have decided to hide the maildir directory, so the users will not see it if they connect to their home folder with Samba. This will avoid than they delete the folder by mistake.
 
 Finally we tell to dovecot to create the mailbox if he did not exist yet by editing `/etc/dovecot/conf.d/15-lda.conf`:
-
-    lda_mailbox_autocreate = yes
-    lda_mailbox_autosubscribe = yes
+```
+lda_mailbox_autocreate = yes
+lda_mailbox_autosubscribe = yes
+```
 
 ### MMC mail plugin configuration
 Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot mail delivery configuration
-
-    [userdefault]
-    # For Postfix delivery
-    #mailbox = %homeDirectory%/Maildir/
-    # For Dovecot delivery
-    mailbox = maildir:%homeDirectory%/.Maildir/
+```
+[userdefault]
+# For Postfix delivery
+#mailbox = %homeDirectory%/Maildir/
+# For Dovecot delivery
+mailbox = maildir:%homeDirectory%/.Maildir/
+```
 
 ### Protocols configuration
 
-We will only use `imap` and `imaps` support, we so first check we make sure to remove `dovecot-pop3d`:
+We will only use `imap` and `imaps` support, so we first make sure to remove `dovecot-pop3d`:
 
 > apt-get remove dovecot-pop3d
 
 For more security, in case of a later unwanted install of dovecot-pop3d, we edit `/etc/dovecot/dovecot.conf`
-
-    # Enable installed protocols
-    #!include_try /usr/share/dovecot/protocols.d/*.protocol
-    protocols = imap
+```
+# Enable installed protocols
+#!include_try /usr/share/dovecot/protocols.d/*.protocol
+protocols = imap
+```
 
 Note: Ubuntu 12.04 use dovecot2, witch have depreciated the `imaps` protocol in this line,
 so we do not need to add it here. `imap` in this line now activate imap+imaps.
@@ -263,18 +278,20 @@ Now we want `imap` available only on localhost and `imaps` for the rest of the w
 For this we edit `/etc/dovecot/conf.d/10-master.conf to tell to dovecot to only allow
 `imap` on localhost. Like this a webmail setup on localhost can talk directly to dovecot
 without encryption will users are forced to use `imaps`.
+```
+ service imap-login {
+   inet_listener imap {
+     address = localhost
+     #port = 143
+   }
+```
 
-    service imap-login {
-      inet_listener imap {
-        address = localhost
-        #port = 143
-      }
-
-If you prefer of for more security you can setup all this with a firewall e.g.:
+If you prefer of for more security you can also add firewall rules:
 > ufw allow imaps  
 > ufw deny imap  
 > ufw deny pop3  
 > ufw deny pop3s
+
 
 ### Sieve filtering
 
@@ -284,46 +301,52 @@ First install packages pour Dovecot Pigeonhole sieve interpreter:
 > apt-get install dovecot-sieve dovecot-managesieved
 
 If you have edited the protocol line `/etc/dovecot/dovecot.conf` the we need to add the managesieve server plugin:
-    protocols = imap sieve
+```
+protocols = imap sieve
+```
 
 If not, then Ubuntu normally have already activated it.
 
 We also nee to tell to dovecot-lda to filter mail with sieve in `/etc/dovecot/conf.d/15-lda.conf`:
-
-    protocol lda {
-      # Space separated list of plugins to load (default is global mail_plugins).
-      mail_plugins = $mail_plugins sieve
-    }
+```
+protocol lda {
+  # Space separated list of plugins to load (default is global mail_plugins).
+  mail_plugins = $mail_plugins sieve
+}
+```
 
 Note than the first plugin in `/etc/dovecot/dovecot.conf` is for the managesieve server and the secondary is to add sieve language capabity to the dovecot delivery agent.
 
 As for the the Maildir folder i want to hide the sieve folder to the users. Edit `/etc/dovecot/conf.d/90-sieve.conf`
-
-    sieve_dir = ~/.sieve
+```
+sieve_dir = ~/.sieve
+```
 
 Like this the basic users will not delete the folder by mistake. I give the job to create/edit sieve script to mail reader plugins.
 
 In the same file we will edit the `sieve_before` option to add a default Spam filtering feature (see above).
 This is the place where you may add other global sieve scripts.
-
-    sieve_before = /etc/dovecot/sieve_before
+```
+sieve_before = /etc/dovecot/sieve_before
+```
 
 Create the directory and add inside the spam sieve filters as `01-spam.sieve`
-
-    require "fileinto";
-    # Move spam into Junk folder
-    if header :contains "X-Spam-Flag" ["YES"] {
-        fileinto "Junk";
-        stop;
-    }
+```
+require "fileinto";
+# Move spam into Junk folder
+if header :contains "X-Spam-Flag" ["YES"] {
+  fileinto "Junk";
+  stop;
+}
+```
 
 This one is very basic and use the `X-Spam-Flag` header added by spamassassin. You may want to add more fine grained filters based on `X-Spam-Score` or `X-Spam-Level`. For example to delete any spam above a certain level.
 
 Finally compile the script:
-
 > sievec /etc/dovecot/sieve_before/01-spam.sieve
 
 (this will avoid lda permission errors in your logs)
+
 
 # Configure samba
 
@@ -334,7 +357,7 @@ You can use the example provided by MMC for [here](https://raw.github.com/mandri
 
 Here is an example:  
 The important part are LDAP settings, the `workgroup` and the `add machine` script. For the rest take the time to check the SAMBA manual.
-
+```
     [global]
         workgroup = MYDOMAIN
         netbios name = MYSERVER
@@ -396,8 +419,9 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
         path = /home/archives
         valid users = administrator
         browseable = No 
-    
+```
 (paths for your shares must be created)
+
 
 ## stop samba
 > service smbd stop  
@@ -414,7 +438,7 @@ Add the Samba SID in the ldap database
 If your are migrating use instead:
 > net setlocalsid S-1-5-21-9876543210-9876543210-987654321
 
-This will normany set you machine and domain SID to the previous one  
+This will normaly set you machine and domain SID to the previous one  
 To check:
 > net getdomainsid
 
@@ -425,34 +449,36 @@ To check the SID in the LDAP database
 
 Edit the smbldap-tool config files  
 Edit `/etc/smbldap-tools/smbldap_bind.conf`
-
-    slaveDN="cn=admin,dc=mydomain,dc=comm"
-    slavePw="secret"
-    masterDN="cn=admin,dc=mydomain,dc=com"
-    masterPw="secret"
+```
+slaveDN="cn=admin,dc=mydomain,dc=comm"
+slavePw="secret"
+masterDN="cn=admin,dc=mydomain,dc=com"
+masterPw="secret"
+```
 
 Edit `/etc/smbldap-tools/smbldap.conf`
+```
+SID="S-1-5-12-123456789-123456789-1234567890"
+sambaDomain="MYDOMAIN"
+ldapTLS="0"
+suffix="dc=mydomain,dc=com"
+sambaUnixIdPooldn="sambaDomainName=${sambaDomain},${suffix}"
 
-    SID="S-1-5-12-123456789-123456789-1234567890"
-    sambaDomain="MYDOMAIN"
-    ldapTLS="0"
-    suffix="dc=mydomain,dc=com"
-    sambaUnixIdPooldn="sambaDomainName=${sambaDomain},${suffix}"
+usersdn="ou=People,${suffix}"
+groupsdn="ou=Group,${suffix}"
 
-    usersdn="ou=People,${suffix}"
-    groupsdn="ou=Group,${suffix}"
-    
-    userSmbHome=""
-    userProfile=""
-    userHomeDrive=""
-    
-    scope="sub"
-    hash_encrypt="SSHA"
-    crypt_salt_format="%s"
-    with_smbpasswd="0"
-    smbpasswd="/usr/bin/smbpasswd"
-    with_slappasswd="0"
-    slappasswd="/usr/sbin/slappasswd"
+userSmbHome=""
+userProfile=""
+userHomeDrive=""
+
+scope="sub"
+hash_encrypt="SSHA"
+crypt_salt_format="%s"
+with_smbpasswd="0"
+smbpasswd="/usr/bin/smbpasswd"
+with_slappasswd="0"
+slappasswd="/usr/sbin/slappasswd"
+```
 
 Then populate the LDAP database with `smbldap-populate`
 > smbldap-populate -m 512 -a administrator
@@ -468,12 +494,14 @@ Finaly grant to the administrator user the righ to join computers to the domain 
 
 In case of error have a look to the logs in `var\log\samba\`.
 
+
 ## Samba password policy
 In my case a want a never expire policy :
 > pdbedit -P "maximum password age" -C -1
 
 You can check your actual policy with :
 > dbedit -P "maximum password age"
+
 
 ## Install the MMC samba plugin
 
@@ -485,7 +513,7 @@ Add the samba schema to LDAP schemas
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/samba.schema /etc/ldap/schema/
 
 Finally edit `/etc/mmc/plugins/samba.ini`
-
+```
     [main]
     disable = 0
     # Computers Locations
@@ -503,29 +531,24 @@ Finally edit `/etc/mmc/plugins/samba.ini`
     # DELETE means the attibute is removed from the user LDAP entry
     [userdefault]
     sambaPwdMustChange = DELETE
+```
 
-#TODO
 
 # ClamAV intergration
 
 ClamAV libraries and manual scanner are already installed on Ubuntu but we need the daemon:
 > apt-get install clamav-daemon
 
-## integrate with postfix
 
 ## integrate with samba
 
-Not available yet :(
+Not done.
 The recommended module is to use vscan-clamav in conjunction with Samba but:
 * there is no Debian/Ubuntu package actually
 * the project seems more or less staled
-* this is an on-demand scanner with mean than it can have performance issue if everybody is asking for the same file
+* this is an on-demand scanner witch mean than it can have performance issue if everybody is asking for the same file
 
-I will probably simply add a cron job to scan regularly the shares
-
-
-
-
+It's probably more easy to create a cron job to scan regularly the shares
 
 
 # Various tricks
@@ -533,10 +556,11 @@ I will probably simply add a cron job to scan regularly the shares
 ## get rid of the slapd `bdb_equality_candidates` warnings in the logs
 
 If you read your logs you may have messages like :
-
-    Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (uid) not indexed
-    Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (memberUid) not indexed
-    Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (uniqueMember) not indexed
+```
+Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (uid) not indexed
+Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (memberUid) not indexed
+Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (uniqueMember) not indexed
+```
 
 It's mean than there are missing indexes in the LDAP database
 
@@ -544,38 +568,40 @@ You can check the actual index with:
 > ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" | grep ^olcDbIndex
 
 This will probably give you something lile:
-
-    SASL/EXTERNAL authentication started
-    SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
-    SASL SSF: 0
-    olcDbIndex: objectClass eq
+```
+SASL/EXTERNAL authentication started
+SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
+SASL SSF: 0
+olcDbIndex: objectClass eq
+```
 
 In my case the missing index member where : `uid`, `memberUid` and `uniqueMember`  
 I have also added `cn`, `ou` and `dc`
 
-1) We now edit `index.ldf` file to add them:
+Edit `index.ldf` file to add them:
+```
+dn: cn=config
+changetype: modify
+add: olcDbIndex
+olcDbIndex: uid pres,eq
+-
+add: olcDbIndex
+olcDbIndex: memberUid pres,eq
+-
+add: olcDbIndex
+olcDbIndex: uniqueMember pres,eq   
+-
+add: olcDbIndex
+olcDbIndex: cn pres,eq
+-
+add: olcDbIndex
+olcDbIndex: ou eq
+-
+add: olcDbIndex
+olcDbIndex: dc eq
+```
 
-    dn: cn=config
-    changetype: modify
-    add: olcDbIndex
-    olcDbIndex: uid pres,eq
-    -
-    add: olcDbIndex
-    olcDbIndex: memberUid pres,eq
-    -
-    add: olcDbIndex
-    olcDbIndex: uniqueMember pres,eq   
-    -
-    add: olcDbIndex
-    olcDbIndex: cn pres,eq
-    -
-    add: olcDbIndex
-    olcDbIndex: ou eq
-    -
-    add: olcDbIndex
-    olcDbIndex: dc eq
-
-`eq` is used by equality queries ans `pres` by presence queries.
+`eq` is used by equality queries and `pres` by presence queries.
 
 ## backup the LDAP database
 > slapcat -v -l /home/backup/ldap.ldif
