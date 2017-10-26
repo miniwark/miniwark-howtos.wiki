@@ -134,7 +134,10 @@ group:      files ldap
 This is not secure, it's just a bit of obfuscation
 ```
 > python -c 'print("secret").encode("base64")'  
-> c2VjcmV0
+```
+Witch will give you:
+```
+c2VjcmV0
 ```
 
 ## Configure the base plugin
@@ -212,7 +215,7 @@ When your done you can tests antivirus and spam filtering:
 ```
 XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X
 ```
-Then check the mail logs `/var/log/mail.log` to verify than both message have been deleted witch is the default Ubuntu behavior.
+Then check the mail logs `/var/log/mail.log` to verify than both message have been deleted witch is the default Ubuntu behaviour.
 
 ### Keep the spam !
 
@@ -308,7 +311,7 @@ Now we want `imap` available only on localhost and `imaps` for the rest of the w
 For this we edit `/etc/dovecot/conf.d/10-master.conf to tell to dovecot to only allow
 `imap` on localhost. Like this a webmail setup on localhost can talk directly to dovecot
 without encryption will users are forced to use `imaps`.
-```json
+```
 service imap-login {
   inet_listener imap {
     address = localhost
@@ -365,7 +368,7 @@ sieve_before = /etc/dovecot/sieve_before
 ```
 
 Create the directory and add inside the spam sieve filters as `01-spam.sieve`
-```sieve
+```
 require "fileinto";
 # Move spam into Junk folder
 if header :contains "X-Spam-Flag" ["YES"] {
@@ -498,7 +501,7 @@ To check the SID in the LDAP database
 > slapcat | grep sambaDomainName 
 ```
 The result will be something like:
-```
+```yaml
 dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com  
 sambaDomainName: MYDOMAIN
 ```
@@ -649,7 +652,7 @@ In my case the missing index member where : `uid`, `memberUid` and `uniqueMember
 I have also added `cn`, `ou` and `dc`
 
 Edit `index.ldf` file to add them:
-```
+```yaml
 dn: cn=config
 changetype: modify
 add: olcDbIndex
