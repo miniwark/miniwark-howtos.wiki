@@ -21,7 +21,7 @@ ipmi_si
 ipmi_msghandler
 ```
 
-## Add the IPM tools and the Watchdog daemon
+## Install the IPM tools and the Watchdog daemon
 
 Install the tools to check and manage IPMI:
 ```
