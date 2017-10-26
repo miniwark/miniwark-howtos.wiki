@@ -1,10 +1,10 @@
-# Warning
-**This How-to is outdated, it may be useful... or not...**
-
-Also, the Samba part was never fully finished. 
+### Warning
+> **This How-to is outdated, it may be useful... or not...**
+> The Samba part of this how-to was never fully finished. 
 
 
 ## Objective
+
 Install Mandriva Directory Server with: OpenLDAP, Postfix, Dovecot, Samba, Amavis, ClamAV, Spamassassin  .
 We do not install: Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange, Print server.
 
@@ -12,43 +12,57 @@ We do not install: Bind (DNS), Squid-Squidgard (Proxy), ICS (DHCP), OpenXchange,
 ## Install prerequistes
 
 ### LDAP
+```
 > apt-get install slapd ldap-utils libltdl7 libodbc1 libperl5.14 libslp1
+```
 
 ### NSS-LDAP
+```
 > apt-get install  libnss-ldap auth-client-config ldap-auth-client ldap-auth-config libpam-ldap
+```
 
 ### Mail
+```
 > apt-get install postfix posfix-ldap dovecot-core dovecot-imapd
+```
 
 ### Samba
+```
 > apt-get install samba-common samba-common-bin acl libtalloc2 libtdb1 libwbclient0
+```
 
-### Python prerequistes for Mandriva management console
+### Python prerequisites for Mandriva management console
+```
 > apt-get install python-ldap python-support python-twisted-web python-configobj python-pylibacl python-smbpasswd
+```
 
-### MMC console prerequistes (mmc-web-base)
+### MMC console prerequisites (mmc-web-base)
+```
 > apt-get install apache2 libapache2-mod-php5 php5-gd php5-xmlrpc fontconfig-config libfontconfig1 libgd2-xpm libt1-5 libxpm4 ttf-dejavu-core wwwconfig-common
-
+```
 
 ## Add the MMC repository
 Edit the `/etc/apt/sources.list` file to add
-
-> deb http://mds.mandriva.org/pub/mds/debian squeeze main
-
+```
+deb http://mds.mandriva.org/pub/mds/debian squeeze main
+```
 
 ## Install MMC components
+```
 > apt-get install mmc-agent python-mmc-base python-mmc-core python-mmc-mail mmc-web-base mmc-web-mail
-
+```
 (in our case we do not need DNS, proxy, squid, dhcp, openXchange and print servers)
 
 
 ## Activate the MMC web frontend
+```
 > ln -s /etc/mmc/apache/mmc.conf /etc/apache2/conf.d/mmc.conf 
 > /etc/init.d/apache2 restart
+```
 
 Eventually edit `/etc/mmc/apache/mmc.conf` to restrict allowed connections.  
 For example to allow only localhost and localnet:
-```
+```conf
 <Directory /usr/share/mmc>
     AllowOverride None
     Order deny,allow     
@@ -60,15 +74,17 @@ For example to allow only localhost and localnet:
 </Directory>
 ```
 
-
 ## Activate xml-rpc for the agent
-xml-rpc is used by the mmc-agent to communicate with the web frontend  
+xml-rpc is used by the mmc-agent to communicate with the web frontend.
 Edit the `/etc/default/mmc-agent` file and set :
-> ENABLE=yes
-
+```
+ENABLE=yes
+```
 
 ## Configure LDAP
+```
 > dkpg-reconfigure slapd
+```
 
 <table>
 <tr><td>Omit configuration</td><td>No</td></tr>
