@@ -124,7 +124,7 @@ Copy the needed mmc schemas:
 </table>
 
 Edit `/etc/nsswitch.conf` :
-```json
+```yaml
 passwd:     files ldap
 shadow:     files ldap
 group:      files ldap
