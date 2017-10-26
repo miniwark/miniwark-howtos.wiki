@@ -119,6 +119,6 @@ sa-learn --ham /var/mail/sa-learn/ham > /dev/null
 > chown +x learn-script
 ```
 
-Note: as an alternative look for th `dovecote-spam` module.
+Note: as an alternative to Spamassassin look for th `dovecote-spam` module.
 
 
