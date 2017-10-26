@@ -335,7 +335,7 @@ First install packages pour Dovecot Pigeonhole sieve interpreter:
 ```
 
 If you have edited the protocol line `/etc/dovecot/dovecot.conf` the we need to add the managesieve server plugin:
-```
+```ini
 protocols = imap sieve
 ```
 
@@ -352,7 +352,7 @@ protocol lda {
 Note than the first plugin in `/etc/dovecot/dovecot.conf` is for the managesieve server and the secondary is to add sieve language capabity to the dovecot delivery agent.
 
 As for the the Maildir folder i want to hide the sieve folder to the users. Edit `/etc/dovecot/conf.d/90-sieve.conf`
-```
+```ini
 sieve_dir = ~/.sieve
 ```
 
@@ -360,12 +360,12 @@ Like this the basic users will not delete the folder by mistake. I give the job 
 
 In the same file we will edit the `sieve_before` option to add a default Spam filtering feature (see above).
 This is the place where you may add other global sieve scripts.
-```
+```ini
 sieve_before = /etc/dovecot/sieve_before
 ```
 
 Create the directory and add inside the spam sieve filters as `01-spam.sieve`
-```
+```sieve
 require "fileinto";
 # Move spam into Junk folder
 if header :contains "X-Spam-Flag" ["YES"] {
@@ -394,67 +394,66 @@ You can use the example provided by MMC for [here](https://raw.github.com/mandri
 Here is an example:  
 The important part are LDAP settings, the `workgroup` and the `add machine` script. For the rest take the time to check the SAMBA manual.
 ```ini
-    [global]
-        workgroup = MYDOMAIN
-        netbios name = MYSERVER
-        server string = My Samba Server
-        # log options
-        syslog = 0
-        log file = /var/log/samba/log.%m
-        max log size = 1000
-        # domain setup
-        domain master = Yes
-        preferred master = Yes
-        domain logons = Yes
-        wins support = Yes
-        time server = Yes
-        os level = 65
-        # ldap and password options
-        ldap admin dn = cn=admin,dc=mydomain,dc=com
-        ldap suffix = dc=mydomain,dc=com
-        ldap ssl = no
-        ldap group suffix = ou=Group
-        ldap user suffix = ou=People
-        ldap machine suffix = ou=Computers
-        ldap passwd sync = yes
-        passdb backend = ldapsam:ldap://127.0.0.1/
-        idmap config * : backend = tdb
-        admin users = administrator
-        map acl inherit = Yes
-        # samba scripts
-        add machine script = /usr/lib/mmc/add_machine_script '%u'
-        add share command = /usr/lib/mmc/add_change_share_script
-        delete share command = /usr/lib/mmc/delete_share_script 
-        addprinter command = /usr/lib/mmc/add_printer_script
-        interdependent command = /usr/lib/mmc/delete_printer_script
-        # respond only for the local ip address (192.168.1.12 here)
-        interfaces = 192.168.1.12
-        bind interfaces only = yes
-        # forbid and hide common files
-        veto files = /.*/
-        hide files = /IPC$/Thumbs.db/
-        # user logon options
-        logon script = logon.bat
-        logon path = 
-        logon home =   
-
-    [netlogon]
-        comment = Network Logon Service
-        path = /etc/samba/scripts
-        guest ok = Yes
-        browseable = No
-    [home]
-        path = %H
-        read only = No
-        create mask = 0755
-    [share]
-        path = /srv/samba/share
-        read only = No
-        create mask = 0755
-    [archives]
-        path = /home/archives
-        valid users = administrator
-        browseable = No 
+[global]
+    workgroup = MYDOMAIN
+    netbios name = MYSERVER
+    server string = My Samba Server
+    # log options
+    syslog = 0
+    log file = /var/log/samba/log.%m
+    max log size = 1000
+    # domain setup
+    domain master = Yes
+    preferred master = Yes
+    domain logons = Yes
+    wins support = Yes
+    time server = Yes
+    os level = 65
+    # ldap and password options
+    ldap admin dn = cn=admin,dc=mydomain,dc=com
+    ldap suffix = dc=mydomain,dc=com
+    ldap ssl = no
+    ldap group suffix = ou=Group
+    ldap user suffix = ou=People
+    ldap machine suffix = ou=Computers
+    ldap passwd sync = yes
+    passdb backend = ldapsam:ldap://127.0.0.1/
+    idmap config * : backend = tdb
+    admin users = administrator
+    map acl inherit = Yes
+    # samba scripts
+    add machine script = /usr/lib/mmc/add_machine_script '%u'
+    add share command = /usr/lib/mmc/add_change_share_script
+    delete share command = /usr/lib/mmc/delete_share_script 
+    addprinter command = /usr/lib/mmc/add_printer_script
+    interdependent command = /usr/lib/mmc/delete_printer_script
+    # respond only for the local ip address (192.168.1.12 here)
+    interfaces = 192.168.1.12
+    bind interfaces only = yes
+    # forbid and hide common files
+    veto files = /.*/
+    hide files = /IPC$/Thumbs.db/
+    # user logon options
+    logon script = logon.bat
+    logon path = 
+    logon home =   
+[netlogon]
+    comment = Network Logon Service
+    path = /etc/samba/scripts
+    guest ok = Yes
+    browseable = No
+[home]
+    path = %H
+    read only = No
+    create mask = 0755
+[share]
+    path = /srv/samba/share
+    read only = No
+    create mask = 0755
+[archives]
+    path = /home/archives
+    valid users = administrator
+    browseable = No 
 ```
 (paths for your shares must be created)
 
@@ -468,13 +467,19 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
 Tell the LDAP admin password to samba
 ```
 > smbpasswd -w secret  
-> Setting stored password for "cn=admin,dc=mydomain,dc=com" in secrets.tdb
+```
+The result will be something like:
+```
+Setting stored password for "cn=admin,dc=mydomain,dc=com" in secrets.tdb
 ```
 
 Add the Samba SID in the ldap database
 ```
 > net getlocalsid MYDOMAIN  
-> SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
+```
+The result will be something like:
+```
+SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
 ```
 
 If your are migrating use instead:
@@ -490,14 +495,17 @@ To check:
 
 To check the SID in the LDAP database
 ```
-> slapcat | grep sambaDomainName  
-> dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com  
-> sambaDomainName: MYDOMAIN
+> slapcat | grep sambaDomainName 
+```
+The result will be something like:
+```
+dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com  
+sambaDomainName: MYDOMAIN
 ```
 
 Edit the smbldap-tool config files  
 Edit `/etc/smbldap-tools/smbldap_bind.conf`
-```
+```ini
 slaveDN="cn=admin,dc=mydomain,dc=comm"
 slavePw="secret"
 masterDN="cn=admin,dc=mydomain,dc=com"
@@ -505,7 +513,7 @@ masterPw="secret"
 ```
 
 Edit `/etc/smbldap-tools/smbldap.conf`
-```
+```ini
 SID="S-1-5-12-123456789-123456789-1234567890"
 sambaDomain="MYDOMAIN"
 ldapTLS="0"
