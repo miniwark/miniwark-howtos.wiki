@@ -3,6 +3,7 @@
 >
 > It is also at the Draft level forever...
 
+## Intro
 
 By default spamassassin have user based rules and bayesian databases. We change this to a site wide setup in `/etc/spamassassin/local.cf`:
 ```
