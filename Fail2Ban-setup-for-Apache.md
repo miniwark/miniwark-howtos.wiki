@@ -1,15 +1,20 @@
-# Warning
-**This How-to is outdated, it may be useful... or not...**
+### Warning
+> **This How-to is outdated, it may be useful... or not...**
+
+
+## Intro
 
 _Fail2ban_ is a tool who use iptable to ban suspicious people for a while. It is generally used to add a security layer to apache, ssh, ftp, etc.
 
-## Fail2ban setup
+
+## Setup Fail2ban
 
 For the install and setup just follow the [Ubuntu How-to](http://help.ubuntu.com/community/Fail2ban). 
 
-For the jails i configure them all in ``jail.local`` configuration file instead of ``jail.conf`` to avoid merges during updates. Main important option to take care are ``ignoreip`` and ``destemail``. 
+For the jails, I configure them all in ``jail.local`` configuration file instead of ``jail.conf`` to avoid merges during updates. The important options to take care are ``ignoreip`` and ``destemail``. 
 
-For the jails, it is highly recommended to activate at last the ``ssh`` jail. For the other jails i have mainly setup Apache related jails.
+For the jails, it is highly recommended to activate at last the ``ssh`` jail. For the other jails I have mainly add Apache related jails.
+
 
 ## Default Apache jails
 
@@ -18,7 +23,7 @@ Fail2ban come up by default with a few Apache jails. I activate the following on
 * apache-noscript
 * apache-badbots
 
-I am a bit aggressive as i consider one attack to be enough to ban except for ``apache-auth`` where i allow user to make a few retry to type their password. Generally my jail setup is like this :
+I am a bit aggressive as I consider one attack to be enough to ban except for ``apache-auth`` where I allow an user to make a few retry to type their password. Generally my jail config file is like this :
 ```ini
 [apache-noscript]
 # ban script kiddies looking for setup.php and so on
@@ -29,9 +34,10 @@ logpath  = /var/log/apache*/*error.log
 maxretry = 1
 ```
 
-I am using ``maxretry=1`` to ban as soon as possible because there is a reaction time before than fail2ban catch something suspicious. Even with this setup, there can have many attempts by a suspicious user before his ban. See the [Fail2ban manual](http://www.fail2ban.org/wiki/index.php/MANUAL_0_8#Reaction_time) for more infos.
+I am using ``maxretry=1`` to ban as soon as possible because there is a reaction time before fail2ban catch something suspicious. Even with this setup, there can have many attempts by a suspicious user before the ban. See the [Fail2ban manual](http://www.fail2ban.org/wiki/index.php/MANUAL_0_8#Reaction_time) for more infos.
 
-# Personal Apache jails
+
+## Personal Apache jails
 
 I have write or adapt a few personal jails to complete the default ones:
 
@@ -43,7 +49,7 @@ This jails are saved under ``/etc/fail2ban/filter.d`` and must be activated in t
 
 ### apache-clientdenied jail
 
-This jail check for attempt to access forbidden places. For example, if you have set-up reserved directories on you web server with a ``.htaccess`` file.
+This jail check for attempt to access forbidden places. For example, if you have reserved directories on you web server with a ``.htaccess`` file.
 
 ```text
 # Fail2Ban configuration file
@@ -64,7 +70,8 @@ filter   = apache-clientdenied
 logpath  = /var/log/apache*/*error.log
 maxretry = 1
 ```
-This jail is aggressive, but i am still waiting for legitimates users to complain about it.
+This jail is aggressive, but I am still waiting for legitimate users to complain about it.
+
 
 ### apache-nokiddies jail
 
@@ -75,24 +82,24 @@ This jail try to catch vulnerability scanners tools. This scanners tests for kno
 
 [Definition]
 failregex = ^<HOST> .*"GET .*w00tw00t
-# try to access to admin directory
+# try to access to an admin directory
             ^<HOST> .*"GET .*admin.* 403
             ^<HOST> .*"GET .*admin.* 404
-# try to access to install directory
+# try to access to non-existent install directory
             ^<HOST> .*"GET .*install.* 404
-# try to access to phpmyadmin
+# try to access to phpmyadmin (not installed)
             ^<HOST> .*"GET .*dbadmin.* 404
             ^<HOST> .*"GET .*myadmin.* 404
             ^<HOST> .*"GET .*MyAdmin.* 404
             ^<HOST> .*"GET .*mysql.* 404
             ^<HOST> .*"GET .*websql.* 404
             ^<HOST> .*"GET \/pma\/.* 404
-# try to access to wordpress (we use another CMS)
+# try to access to wordpress (I use another CMS)
             ^<HOST> .*"GET .*wp-content.* 404
             ^<HOST> .*"GET .*wp-login.* 404
-# try to access to typo3 (we use another CMS)
+# try to access to typo3 (I use another CMS)
             ^<HOST> .*"GET .*typo3.* 404
-# try to access to tomcat (we do not use it)      
+# try to access to tomcat (I do not use it)      
             ^<HOST> .*"HEAD .*manager.* 404
 # try to access various strange scripts and malwares
             ^<HOST> .*"HEAD .*blackcat.* 404
@@ -101,7 +108,7 @@ failregex = ^<HOST> .*"GET .*w00tw00t
 ignoreregex = 
 ```
 
-This is my personal setup, mainly done by looking for strange 404 errors in the Apache access log. You can see for example, than i ban everyone who try to access to the Wordpress login page, witch is certainly suspicious because i am using another CMS.
+This is my personal setup, mainly done by looking for strange 404 errors in the Apache access log. You can see for example, than I ban everyone who try to access to the Wordpress login page, witch is certainly suspicious because I am using another CMS. Of course, if you use Wordpress, this you must adapt this jail accordingly.
 
 The corresponding ``jail.local`` setup:
 ```ini
