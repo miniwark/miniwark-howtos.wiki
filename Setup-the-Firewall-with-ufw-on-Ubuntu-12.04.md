@@ -11,6 +11,7 @@ In this setup we have:
 
 
 ## First steps
+
 We will use `ufw` to manage the firewall (`iptables`) so we need first to remove `apparmor` than may interfere with our config.
 ```
 > apt-get remove apparmor
@@ -35,6 +36,7 @@ or
 ```
 
 ## Mail services setup
+
 We allow a few mail services
 ```
 > ufw allow smtp  
@@ -52,9 +54,11 @@ You can be more restrictive for incoming mails if your are behind a mail relay. 
 where ``XXX.XXX.XXX.XXX`` is the mail server who relay mail for you (your ISP).
 Be careful, this can be dangerous, so double tests than you are correctly receiving all your emails.
 
+
 ## SSH setup
+
 I want ssh only from the local network
-````
+```
 > ufw allow from 192.168.1.0/24 to any port 22
 ```
 
