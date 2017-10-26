@@ -62,7 +62,7 @@ deb http://mds.mandriva.org/pub/mds/debian squeeze main
 
 Eventually edit `/etc/mmc/apache/mmc.conf` to restrict allowed connections.  
 For example to allow only localhost and localnet:
-```conf
+```apacheconf
 <Directory /usr/share/mmc>
     AllowOverride None
     Order deny,allow     
@@ -97,15 +97,20 @@ ENABLE=yes
 </table>
 
 You can check the result with
+```
 > slapcat
+```
 
-Copy the needed mmc schemas:  
+Copy the needed mmc schemas:
+```
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mmc.schema /etc/ldap/schema/  
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/mail.schema /etc/ldap/schema/
-
+```
 
 ## Configure NNS-LDAP
+```
 > dkpg-reconfigure ldap-auth-config
+```
 
 <table>
 <tr><td>debconf manage LDAP configuration</td><td>Yes</td></tr>
@@ -125,32 +130,35 @@ shadow:     files ldap
 group:      files ldap
 ```
 
-
 ## Generate the base64 password
 This is not secure, it's just a bit of obfuscation
+```
 > python -c 'print("secret").encode("base64")'  
 > c2VjcmV0
-
+```
 
 ## Configure the base plugin
 The agent need to know the LDAP credentials.  
 Edit `/etc/mmc/plugins/base.ini`
-```
+```ini
 baseDN = dc=mydomain, dc=com  
 password = {base64}c2VjcmV0
 ```
 
-
 ## Create the user backup directory
+```
 > mkdir /home/archives
-
+```
 
 ## Test the install
+
 Test the agent:  
+```
 > /etc/init.d/mmc-agent stop
 > /etc/init.d/mmc-agent start
+```
 
-Test the web frontend:  
+Test the web frontend:
 http://myhostname.mydomain.com/mmc  
 with "root" for user and the admin LDAP password 
 
@@ -175,11 +183,15 @@ version = 3
 ```
 
 You can test the postfix-ldap configuration with :
+```
 > postmap -v -q test@mydomain.com ldap:/etc/postfix/ldap-aliases.cf
+```
 where test@mydomain.com is a virtual mail created with MMC.
 
 Finally you can check your postfix configuration with
+```
 > postfix check
+```
 
 Check also `/var/log/mail.err` and `/var/log/mail.log` for errors.
 
@@ -197,9 +209,9 @@ There is a very nice how-to for this steep at [Ubuntu wiki](https://help.ubuntu.
 When your done you can tests antivirus and spam filtering:  
 * Send to yourself a message with one of the EICAR test file from [here](http://www.eicar.org/85-0-Download.html)
 * send you a message with the spam test line in the body of the mail:
-
-    XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X
-
+```
+XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X
+```
 Then check the mail logs `/var/log/mail.log` to verify than both message have been deleted witch is the default Ubuntu behavior.
 
 ### Keep the spam !
@@ -267,7 +279,7 @@ lda_mailbox_autosubscribe = yes
 
 ### MMC mail plugin configuration
 Edit `/etc/mmc/plugins/mail.ini` accordingly to the dovecot mail delivery configuration
-```
+```ini
 [userdefault]
 # For Postfix delivery
 #mailbox = %homeDirectory%/Maildir/
@@ -278,8 +290,9 @@ mailbox = maildir:%homeDirectory%/.Maildir/
 ### Protocols configuration
 
 We will only use `imap` and `imaps` support, so we first make sure to remove `dovecot-pop3d`:
-
+```
 > apt-get remove dovecot-pop3d
+```
 
 For more security, in case of a later unwanted install of dovecot-pop3d, we edit `/etc/dovecot/dovecot.conf`
 ```
@@ -296,26 +309,30 @@ For this we edit `/etc/dovecot/conf.d/10-master.conf to tell to dovecot to only 
 `imap` on localhost. Like this a webmail setup on localhost can talk directly to dovecot
 without encryption will users are forced to use `imaps`.
 ```
- service imap-login {
-   inet_listener imap {
-     address = localhost
-     #port = 143
-   }
+service imap-login {
+  inet_listener imap {
+    address = localhost
+    #port = 143
+  }
+...
 ```
 
 If you prefer of for more security you can also add firewall rules:
+```
 > ufw allow imaps  
 > ufw deny imap  
 > ufw deny pop3  
 > ufw deny pop3s
-
+```
 
 ### Sieve filtering
 
 Sieve is a language used to filter mail. User can write their own script as some mail clients (e.g. roudcube webmail with one of the sieve plugins). We will add the feature and create a default filtering rule to sort spams in the Junk folder of the users.
 
 First install packages pour Dovecot Pigeonhole sieve interpreter:
+```
 > apt-get install dovecot-sieve dovecot-managesieved
+```
 
 If you have edited the protocol line `/etc/dovecot/dovecot.conf` the we need to add the managesieve server plugin:
 ```
@@ -360,21 +377,23 @@ if header :contains "X-Spam-Flag" ["YES"] {
 This one is very basic and use the `X-Spam-Flag` header added by spamassassin. You may want to add more fine grained filters based on `X-Spam-Score` or `X-Spam-Level`. For example to delete any spam above a certain level.
 
 Finally compile the script:
+```
 > sievec /etc/dovecot/sieve_before/01-spam.sieve
-
+```
 (this will avoid lda permission errors in your logs)
 
 
 # Configure samba
-
+```
 > apt-get install samba samba-common acl smbldap-tools
+```
 
 Edit `/etc/samba/smb.conf' according to your needs. 
 You can use the example provided by MMC for [here](https://raw.github.com/mandriva-management-console/mmc/master/mds/agent/contrib/samba/smb.conf)
 
 Here is an example:  
 The important part are LDAP settings, the `workgroup` and the `add machine` script. For the rest take the time to check the SAMBA manual.
-```
+```ini
     [global]
         workgroup = MYDOMAIN
         netbios name = MYSERVER
@@ -441,28 +460,40 @@ The important part are LDAP settings, the `workgroup` and the `add machine` scri
 
 
 ## stop samba
+```
 > service smbd stop  
 > service nmbd stop
+```
 
-tell the LDAP admin password to samba
+Tell the LDAP admin password to samba
+```
 > smbpasswd -w secret  
 > Setting stored password for "cn=admin,dc=mydomain,dc=com" in secrets.tdb
+```
 
 Add the Samba SID in the ldap database
+```
 > net getlocalsid MYDOMAIN  
 > SID for domain MYDOMAIN is: S-1-5-12-123456789-123456789-1234567890
+```
 
 If your are migrating use instead:
+```
 > net setlocalsid S-1-5-21-9876543210-9876543210-987654321
+```
 
 This will normaly set you machine and domain SID to the previous one  
 To check:
+```
 > net getdomainsid
+```
 
 To check the SID in the LDAP database
+```
 > slapcat | grep sambaDomainName  
 > dn: sambaDomainName=MYDOMAIN,dc=mydomain,dc=com  
 > sambaDomainName: MYDOMAIN
+```
 
 Edit the smbldap-tool config files  
 Edit `/etc/smbldap-tools/smbldap_bind.conf`
@@ -498,64 +529,76 @@ slappasswd="/usr/sbin/slappasswd"
 ```
 
 Then populate the LDAP database with `smbldap-populate`
+```
 > smbldap-populate -m 512 -a administrator
+```
 
 This will add samba related stuff in he LDAP database and set the `administrator` user. You may have a few perl warnings then you can forget.
 
 Start samba:
+```
 > service smbd start
 > service nmbd start
+```
 
 Finaly grant to the administrator user the righ to join computers to the domain :
+```
 > net -U administrator rpc rights grant 'MYDOMAIN\Domain Admins' SeMachineAccountPrivilege
+```
 
 In case of error have a look to the logs in `var\log\samba\`.
 
 
 ## Samba password policy
+
 In my case a want a never expire policy :
+```
 > pdbedit -P "maximum password age" -C -1
+```
 
 You can check your actual policy with :
+```
 > dbedit -P "maximum password age"
-
+```
 
 ## Install the MMC samba plugin
-
+```
 > apt-get install python-mmc-samba mmc-web-samba
+```
 
 Add the samba schema to LDAP schemas
-
+```
 > gunzip /usr/share/doc/python-mmc-base/contrib/ldap/samba.schema.gz
 > mmc-add-schema /usr/share/doc/python-mmc-base/contrib/ldap/samba.schema /etc/ldap/schema/
+```
 
 Finally edit `/etc/mmc/plugins/samba.ini`
-```
-    [main]
-    disable = 0
-    # Computers Locations
-    baseComputersDN = ou=Computers, %(baseDN)s
-    sambaConfFile = /etc/samba/smb.conf
-    sambaInitScript = /etc/init.d/smbd 
-    sambaAvSo = /usr/lib/samba/vfs/vscan-clamav.so
-    # Default SAMBA shares location
-    defaultSharesPath = /srv/samba/share
-    # You can specify authorized paths for share creation
-    # Default value is the defaultSharesPath value
-    # authorizedSharePaths = /shares, /opt, /srv
+```ini
+[main]
+disable = 0
+# Computers Locations
+baseComputersDN = ou=Computers, %(baseDN)s
+sambaConfFile = /etc/samba/smb.conf
+sambaInitScript = /etc/init.d/smbd 
+sambaAvSo = /usr/lib/samba/vfs/vscan-clamav.so
+# Default SAMBA shares location
+defaultSharesPath = /srv/samba/share
+# You can specify authorized paths for share creation
+# Default value is the defaultSharesPath value
+# authorizedSharePaths = /shares, /opt, /srv
     
-    # Default value when adding samba attributes to an user
-    # DELETE means the attibute is removed from the user LDAP entry
-    [userdefault]
-    sambaPwdMustChange = DELETE
+# Default value when adding samba attributes to an user
+# DELETE means the attibute is removed from the user LDAP entry
+[userdefault]
+sambaPwdMustChange = DELETE
 ```
-
 
 # ClamAV intergration
 
 ClamAV libraries and manual scanner are already installed on Ubuntu but we need the daemon:
+```
 > apt-get install clamav-daemon
-
+```
 
 ## integrate with samba
 
@@ -582,7 +625,9 @@ Oct 15 08:48:49 myhostname slapd[1309]: <= bdb_equality_candidates: (uniqueMembe
 It's mean than there are missing indexes in the LDAP database
 
 You can check the actual index with:
+```
 > ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" | grep ^olcDbIndex
+```
 
 This will probably give you something lile:
 ```
@@ -621,7 +666,9 @@ olcDbIndex: dc eq
 `eq` is used by equality queries and `pres` by presence queries.
 
 ## backup the LDAP database
+```
 > slapcat -v -l /home/backup/ldap.ldif
+```
 
 
 # References
