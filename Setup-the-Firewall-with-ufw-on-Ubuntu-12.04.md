@@ -139,7 +139,7 @@ To                         Action      From
 I recommend you to check after the ports who are still with `nmap` from inside and outside, to see if you need to add more rules.
 
 
-## if something go wrong
+## If something go wrong
 Disable ufw:
 ```
 > ufw disable
