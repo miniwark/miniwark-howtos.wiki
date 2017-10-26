@@ -77,7 +77,7 @@ For example to allow only localhost and localnet:
 ## Activate xml-rpc for the agent
 xml-rpc is used by the mmc-agent to communicate with the web frontend.
 Edit the `/etc/default/mmc-agent` file and set :
-```
+```ini
 ENABLE=yes
 ```
 
@@ -170,13 +170,13 @@ with "root" for user and the admin LDAP password
 
 ### Add the LDAP mail aliases to postfix
 Edit `/etc/postfix/main.cf`
-```
+```ini
 alias_maps = hash:/etc/aliases, ldap:/etc/postfix/ldap-aliases.cf
 alias_database = hash:/etc/aliases
 ```
 
 Create a `/etc/postfix/ldap-aliases.cf` file
-```
+```ini
 search_base = ou=People,dc=lazaret,dc=unice,dc=fr
 query_filter = (&(objectClass=mailAccount)(mailalias=%u)(mailenable=OK))
 version = 3
@@ -265,14 +265,14 @@ For the mail delivery edit postfix `/etc/postfix/main.cf` and replace procmail d
 mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT"
 ```
 We now setup the mailbox as the Maildir format by editing `/etc/dovecot/conf.d/10-mail.conf`:
-```
+```ini
 mail_location = maildir:~/.Maildir
 ```
 
 Note than I have decided to hide the maildir directory, so the users will not see it if they connect to their home folder with Samba. This will avoid than they delete the folder by mistake.
 
 Finally we tell to dovecot to create the mailbox if he did not exist yet by editing `/etc/dovecot/conf.d/15-lda.conf`:
-```
+```ini
 lda_mailbox_autocreate = yes
 lda_mailbox_autosubscribe = yes
 ```
