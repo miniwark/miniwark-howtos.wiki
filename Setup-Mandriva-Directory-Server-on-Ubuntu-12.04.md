@@ -261,7 +261,7 @@ Dovecot is used for
 ### Mail delivery and mailbox configuration
 
 For the mail delivery edit postfix `/etc/postfix/main.cf` and replace procmail delivery by dovecot-lda:
-```
+```ini
 mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT"
 ```
 We now setup the mailbox as the Maildir format by editing `/etc/dovecot/conf.d/10-mail.conf`:
@@ -295,7 +295,7 @@ We will only use `imap` and `imaps` support, so we first make sure to remove `do
 ```
 
 For more security, in case of a later unwanted install of dovecot-pop3d, we edit `/etc/dovecot/dovecot.conf`
-```
+```ini
 # Enable installed protocols
 #!include_try /usr/share/dovecot/protocols.d/*.protocol
 protocols = imap
@@ -308,7 +308,7 @@ Now we want `imap` available only on localhost and `imaps` for the rest of the w
 For this we edit `/etc/dovecot/conf.d/10-master.conf to tell to dovecot to only allow
 `imap` on localhost. Like this a webmail setup on localhost can talk directly to dovecot
 without encryption will users are forced to use `imaps`.
-```
+```json
 service imap-login {
   inet_listener imap {
     address = localhost
